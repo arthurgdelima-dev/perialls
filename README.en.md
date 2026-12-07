@@ -252,12 +252,15 @@ The Release notes appear in the button's panel.
 
 ## Device photos
 
-Photos are automatic: nobody needs to add images. When a device has no saved photo, the app looks for
-one on the internet in the background (Bing and, if that fails, DuckDuckGo) and keeps it only on your PC,
-in `%LocalAppData%\Perialls\imagens` (on Linux, `~/.local/share/Perialls/imagens`). To do that, **the
-device's name (brand and model) is sent to the search engine**. The search only accepts images with a
-transparent background and a square shape; if nothing fits or there is no internet, the card shows the
-type icon and the app tries again on the next Refresh.
+Photos are **official and of the right model**: the list [`drivers/fotos.json`](drivers/fotos.json)
+maps each device's USB code to the photo on the brand's site. The app downloads this list with the
+driver index, downloads the photo once and keeps it only on your PC, in `%LocalAppData%\Perialls\fotos`
+(on Linux, `~/.local/share/Perialls/fotos`). **Devices not on the list keep the type icon**: the app
+doesn't search for photos by name, so it never shows another device's photo.
+
+The list is built by reading the official sites' code, without running anything (see
+[`tools/fotos/LEIA.md`](tools/fotos/LEIA.md)). Today it has 365 devices, read from ATK V HUB
+(ATK, VXE, MAD R...).
 
 The USB code (VID/PID) shows up in Device Manager: *Properties* → *Details* → *Hardware Ids*.
 On Linux, in the `lsusb` command (e.g. `ID 046d:4093` becomes `VID_046D&PID_4093`).

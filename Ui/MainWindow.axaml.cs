@@ -27,7 +27,7 @@ public partial class MainWindow : Window
     private static readonly TimeSpan ColorTimeout = TimeSpan.FromSeconds(20);
 
     // Busca de fotos em andamento. Um novo Atualizar cancela a anterior.
-    private CancellationTokenSource? _photoSearch;
+    private CancellationTokenSource? _photoDownload;
 
     // Largura da faixa nas bordas da janela que serve para mudar o tamanho.
     private const double ResizeBorder = 8;
@@ -87,9 +87,9 @@ public partial class MainWindow : Window
             }
             ShowDevices();
 
-            _photoSearch?.Cancel();
-            _photoSearch = new CancellationTokenSource();
-            _ = SearchMissingPhotosAsync(_devices, _photoSearch.Token);
+            _photoDownload?.Cancel();
+            _photoDownload = new CancellationTokenSource();
+            _ = DownloadMissingPhotosAsync(_devices, _photoDownload.Token);
 
             var hiddenCount = _devices.Count(d => d.IsHidden);
             StatusText.Text = Lang.T("status.count", _devices.Count - hiddenCount)
@@ -135,16 +135,16 @@ public partial class MainWindow : Window
         }
     }
 
-    // Fotos que não estão no cache: uma busca por aparelho, uma de cada vez, sem travar a tela.
+    // Fotos oficiais que ainda não estão no cache: uma de cada vez, sem travar a tela.
     // Enquanto isso o cartão mostra o ícone; quando a foto chega, só aquele cartão muda.
-    // Se não achar, fica o ícone (sem aviso) e tenta de novo no próximo Atualizar.
-    private static async Task SearchMissingPhotosAsync(List<DeviceInfo> devices, CancellationToken cancel)
+    // Aparelho fora da lista de fotos (ou download que falhou): fica o ícone, sem aviso.
+    private static async Task DownloadMissingPhotosAsync(List<DeviceInfo> devices, CancellationToken cancel)
     {
         foreach (var device in devices.Where(d => d.Photo == null && !d.IsHidden).ToList())
         {
             if (cancel.IsCancellationRequested)
                 return;
-            var photo = await Task.Run(() => DeviceImages.SearchAsync(device, cancel));
+            var photo = await Task.Run(() => DeviceImages.DownloadAsync(device, cancel));
             if (photo != null && !cancel.IsCancellationRequested)
                 device.Photo = photo;
         }

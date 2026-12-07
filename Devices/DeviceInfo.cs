@@ -70,7 +70,7 @@ public sealed class DeviceInfo : INotifyPropertyChanged
     // Mouses com chip Compx (ATK, VXE, MAD R): DPI e Hz pelo protocolo do driver oficial.
     public CompxMouse.Target? Compx { get; set; }
 
-    // Foto do aparelho, achada na internet e guardada no cache (DeviceImages). Sem foto, a tela mostra o ícone grande.
+    // Foto oficial do aparelho, da lista drivers/fotos.json, guardada no cache (DeviceImages). Sem foto, a tela mostra o ícone grande.
     public IImage? Photo
     {
         get => _photo;

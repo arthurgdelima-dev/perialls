@@ -1,0 +1,1465 @@
+{
+ "source": "hub.atk.pro 3.2.35 (07/12/2026)",
+ "devices": {
+  "VID_0C45&PID_7040": {
+   "name": "ATK A87 PRO",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-dIkKrUSA.webp"
+  },
+  "VID_1A81&PID_2075": {
+   "name": "ATK75 G",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/mg75-white-CtGai6Nu.webp"
+  },
+  "VID_1A81&PID_207E": {
+   "name": "ATK68",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/mg68-white-DSaq6MdM.webp"
+  },
+  "VID_1A81&PID_2082": {
+   "name": "ATK75 L",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/mg75-white-CtGai6Nu.webp"
+  },
+  "VID_1A81&PID_2083": {
+   "name": "ATK68 L",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/mg68-white-DSaq6MdM.webp"
+  },
+  "VID_3554&PID_F502": {
+   "name": "ATK Dragonfly F1 PRO",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-BkYvVLnK.webp"
+  },
+  "VID_373B&PID_1005": {
+   "name": "ATK68 Air",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/mg68-white-DSaq6MdM.webp"
+  },
+  "VID_373B&PID_1012": {
+   "name": "Z87  Series",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/z87-sy-cOVvk30Y.webp"
+  },
+  "VID_373B&PID_1013": {
+   "name": "Z87  Series",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/z87-sy-cOVvk30Y.webp"
+  },
+  "VID_373B&PID_1014": {
+   "name": "ATK F1 PRO",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-kLVeKquv.webp"
+  },
+  "VID_373B&PID_1015": {
+   "name": "ATK F1 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-kLVeKquv.webp"
+  },
+  "VID_373B&PID_1016": {
+   "name": "ATK X1 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_1017": {
+   "name": "ATK X1 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_1018": {
+   "name": "ATK Z1 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/z1/black.webp"
+  },
+  "VID_373B&PID_1019": {
+   "name": "ATK Z1 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/z1/black.webp"
+  },
+  "VID_373B&PID_1022": {
+   "name": "YOGO Q75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/q75/blue/q75-blue.webp"
+  },
+  "VID_373B&PID_1023": {
+   "name": "YOGO Q75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/q75/blue/q75-blue.webp"
+  },
+  "VID_373B&PID_1028": {
+   "name": "VGN S87",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/s87-black-BlWfCx-N.webp"
+  },
+  "VID_373B&PID_1029": {
+   "name": "VGN S87",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/s87-black-BlWfCx-N.webp"
+  },
+  "VID_373B&PID_102E": {
+   "name": "ATK F1 Ultimate",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-kLVeKquv.webp"
+  },
+  "VID_373B&PID_102F": {
+   "name": "ATK X1 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_1030": {
+   "name": "ATK FIERCE X",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-CDKCqxhs.webp"
+  },
+  "VID_373B&PID_103C": {
+   "name": "ATK F1 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-kLVeKquv.webp"
+  },
+  "VID_373B&PID_103D": {
+   "name": "ATK X1 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_103E": {
+   "name": "MAD R MAJOR",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DCbDiXsF.webp"
+  },
+  "VID_373B&PID_103F": {
+   "name": "MAD R",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DCbDiXsF.webp"
+  },
+  "VID_373B&PID_1044": {
+   "name": "ATK RS7",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/rs7-rainbow-D6D8vh2r.webp"
+  },
+  "VID_373B&PID_1045": {
+   "name": "ATK F1 EXTREME",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-kLVeKquv.webp"
+  },
+  "VID_373B&PID_1048": {
+   "name": "ATK68 V2 Pro",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/v2pro-whiteBlue-FA5yjoVO.webp"
+  },
+  "VID_373B&PID_104A": {
+   "name": "ATK Z1 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/z1/black.webp"
+  },
+  "VID_373B&PID_104B": {
+   "name": "MAD R +",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DCbDiXsF.webp"
+  },
+  "VID_373B&PID_104C": {
+   "name": "MAD R MAJOR+",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DCbDiXsF.webp"
+  },
+  "VID_373B&PID_105B": {
+   "name": "ATK F1 LEVIATAN",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/lev-fqHhofih.webp"
+  },
+  "VID_373B&PID_105E": {
+   "name": "ATK68 V2",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-berry-DxSSlccY.webp"
+  },
+  "VID_373B&PID_105F": {
+   "name": "ATK V100",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-CcNhTvL4.webp"
+  },
+  "VID_373B&PID_1060": {
+   "name": "ATK V100 Pro",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-CcNhTvL4.webp"
+  },
+  "VID_373B&PID_1065": {
+   "name": "VXE R1 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_107C": {
+   "name": "ATK Mercury Ⅰ",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/mercury-white.webp"
+  },
+  "VID_373B&PID_1082": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_1084": {
+   "name": "VXE R1S+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1086": {
+   "name": "ATK U2 MINI",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/white.webp"
+  },
+  "VID_373B&PID_1087": {
+   "name": "ATK U2 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_108B": {
+   "name": "ATK X1 Nearlink 8k",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_108E": {
+   "name": "ATK EDGE75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/edge75/white.webp"
+  },
+  "VID_373B&PID_1090": {
+   "name": "ATK EDGE75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/edge75/white.webp"
+  },
+  "VID_373B&PID_109C": {
+   "name": "ATK RS6",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_109D": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_109E": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_10AC": {
+   "name": "ATK U2 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_10AF": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_10B0": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_10C2": {
+   "name": "ATK68 V2 S",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-berry-DxSSlccY.webp"
+  },
+  "VID_373B&PID_10C7": {
+   "name": "VXE R1 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_10D8": {
+   "name": "ATK X1",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_10D9": {
+   "name": "TV88",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/abyss-blue-CnM4ceP_.webp"
+  },
+  "VID_373B&PID_10DA": {
+   "name": "TV88",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/abyss-blue-CnM4ceP_.webp"
+  },
+  "VID_373B&PID_10E7": {
+   "name": "VXE V3 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/white.webp"
+  },
+  "VID_373B&PID_10E8": {
+   "name": "VXE V3 PRO NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_10E9": {
+   "name": "ATK X1 EXTREME",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_10EC": {
+   "name": "ATK U2 Pro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_10FB": {
+   "name": "keyLinker.AXEPro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/key-linker-pro/key-linker-pro-white.png"
+  },
+  "VID_373B&PID_10FC": {
+   "name": "keyLinker.AXE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/key-linker-white-Bx3pbbIw.webp"
+  },
+  "VID_373B&PID_10FD": {
+   "name": "ATK Y9 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/y9/black.webp"
+  },
+  "VID_373B&PID_1106": {
+   "name": "ATK X1 S NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_1107": {
+   "name": "ATK X1 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_110D": {
+   "name": "ATK U2 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_110E": {
+   "name": "ATK U2 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/white.webp"
+  },
+  "VID_373B&PID_1112": {
+   "name": "ATK68 V3",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-berry-DxSSlccY.webp"
+  },
+  "VID_373B&PID_1114": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_1115": {
+   "name": "ATK A9 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1116": {
+   "name": "ATK A9 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_1117": {
+   "name": "ATK A9 Pro Max",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1119": {
+   "name": "ATK A9 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_111E": {
+   "name": "ATK A87 PRO",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-dIkKrUSA.webp"
+  },
+  "VID_373B&PID_111F": {
+   "name": "ATK A87 PRO",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-dIkKrUSA.webp"
+  },
+  "VID_373B&PID_112D": {
+   "name": "ATK A9 Pro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1135": {
+   "name": "ATK A9 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_113B": {
+   "name": "EDGE 63HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-_xYXfZ_l.webp"
+  },
+  "VID_373B&PID_113C": {
+   "name": "EDGE 63HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-_xYXfZ_l.webp"
+  },
+  "VID_373B&PID_113D": {
+   "name": "EDGE 63HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-_xYXfZ_l.webp"
+  },
+  "VID_373B&PID_113E": {
+   "name": "ATK X1 Lite",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_113F": {
+   "name": "ATK X1E",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/black.webp"
+  },
+  "VID_373B&PID_1147": {
+   "name": "ATK A9 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1149": {
+   "name": "ATK U2 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/white.webp"
+  },
+  "VID_373B&PID_114A": {
+   "name": "DRAGONFLY F1 V2 Plus NK",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-D-g07huf.webp"
+  },
+  "VID_373B&PID_114B": {
+   "name": "DRAGONFLY F1 V2 NK",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-D-g07huf.webp"
+  },
+  "VID_373B&PID_114C": {
+   "name": "DRAGONFLY F1 V2 SE NK",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-D-g07huf.webp"
+  },
+  "VID_373B&PID_114D": {
+   "name": "ATK A98",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/polar-region-DI5WLviO.webp"
+  },
+  "VID_373B&PID_114E": {
+   "name": "ATK A98",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/polar-region-DI5WLviO.webp"
+  },
+  "VID_373B&PID_1151": {
+   "name": "ATK A98 Pro",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/polar-region-DI5WLviO.webp"
+  },
+  "VID_373B&PID_1152": {
+   "name": "ATK A98 Pro",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/polar-region-DI5WLviO.webp"
+  },
+  "VID_373B&PID_1154": {
+   "name": "ATK ZERO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/zero/black.webp"
+  },
+  "VID_373B&PID_1156": {
+   "name": "ATK F1 Nearlink",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DnZlczbq.webp"
+  },
+  "VID_373B&PID_1157": {
+   "name": "ATK A9",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1158": {
+   "name": "ATK U2 Pro Max",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_115B": {
+   "name": "ATK Y9 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/y9/black.webp"
+  },
+  "VID_373B&PID_115C": {
+   "name": "ATK Y9 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/y9/black.webp"
+  },
+  "VID_373B&PID_115D": {
+   "name": "ATK Y9 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/y9/black.webp"
+  },
+  "VID_373B&PID_115F": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_1160": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_1161": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_1162": {
+   "name": "ATK RS6",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_1163": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_1164": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_1168": {
+   "name": "EDGE 63HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-_xYXfZ_l.webp"
+  },
+  "VID_373B&PID_1169": {
+   "name": "EDGE 63HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-_xYXfZ_l.webp"
+  },
+  "VID_373B&PID_116A": {
+   "name": "EDGE 63HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-_xYXfZ_l.webp"
+  },
+  "VID_373B&PID_116B": {
+   "name": "ATK68 V3",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-berry-DxSSlccY.webp"
+  },
+  "VID_373B&PID_1174": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_1176": {
+   "name": "ATK x QK Hex80",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/anode-gold-C8zLbEbV.webp"
+  },
+  "VID_373B&PID_1177": {
+   "name": "ATK x QK Hex80",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/anode-gold-C8zLbEbV.webp"
+  },
+  "VID_373B&PID_118C": {
+   "name": "S99 Series",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/s99-skin/zgy/s99pro-zgy.png"
+  },
+  "VID_373B&PID_118D": {
+   "name": "S99 Series",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/s99-skin/zgy/s99pro-zgy.png"
+  },
+  "VID_373B&PID_118E": {
+   "name": "ATK S87",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/s87-black-BlWfCx-N.webp"
+  },
+  "VID_373B&PID_118F": {
+   "name": "ATK S87",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/s87-black-BlWfCx-N.webp"
+  },
+  "VID_373B&PID_1197": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_1198": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_119A": {
+   "name": "ATK68 RX",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-BIQj5cvM.webp"
+  },
+  "VID_373B&PID_119B": {
+   "name": "YOGO 75 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/yogo75pro/white.webp"
+  },
+  "VID_373B&PID_119C": {
+   "name": "YOGO 75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/yogo75/white.webp"
+  },
+  "VID_373B&PID_11A0": {
+   "name": "ATK A9 X",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/a9-x-black.webp"
+  },
+  "VID_373B&PID_11A6": {
+   "name": "ATK Duckbill Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/purple-DpbLwWsF.webp"
+  },
+  "VID_373B&PID_11A8": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11AA": {
+   "name": "ATK U2",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_11AB": {
+   "name": "DRAGONFLY F1 V2 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-BkYvVLnK.webp"
+  },
+  "VID_373B&PID_11AD": {
+   "name": "ATK RS7 V2",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11AE": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11AF": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11B0": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11B5": {
+   "name": "ATK A9 Ultimate Nearlink",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DnZlczbq.webp"
+  },
+  "VID_373B&PID_11B6": {
+   "name": "ATK A9 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_11B8": {
+   "name": "RS6 SERIES",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_11B9": {
+   "name": "ATK RS6 x FLEET18",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/fleet18.webp"
+  },
+  "VID_373B&PID_11BA": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11C0": {
+   "name": "ATK68 RX",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-BIQj5cvM.webp"
+  },
+  "VID_373B&PID_11C1": {
+   "name": "ATK68 RX",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-BIQj5cvM.webp"
+  },
+  "VID_373B&PID_11C5": {
+   "name": "ATK60 RX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/atk60rx/black.webp"
+  },
+  "VID_373B&PID_11C6": {
+   "name": "ATK60 RX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/atk60rx/black.webp"
+  },
+  "VID_373B&PID_11C7": {
+   "name": "ATK60 RX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/atk60rx/black.webp"
+  },
+  "VID_373B&PID_11CA": {
+   "name": "ATK N9 Pro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-pro-white.webp"
+  },
+  "VID_373B&PID_11CB": {
+   "name": "ATK N9 Pro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-pro-white.webp"
+  },
+  "VID_373B&PID_11CC": {
+   "name": "ATK ZERO EX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/zero/ice-transparent.webp"
+  },
+  "VID_373B&PID_11CF": {
+   "name": "ATK Y9 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/y9/white.webp"
+  },
+  "VID_373B&PID_11D0": {
+   "name": "ATK RS6 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_11D2": {
+   "name": "VXE R1 UlTRA",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_11D6": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_11DA": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11DB": {
+   "name": "ATK A9 Pro Max 2.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_11DD": {
+   "name": "ATK A9 ULTRA MAX 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_11DF": {
+   "name": "ATK RS7 V2",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_11E0": {
+   "name": "ATK RS7 Turbo",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7/rs7-turbo-black.webp"
+  },
+  "VID_373B&PID_11E1": {
+   "name": "ATK RS7 Turbo",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7/rs7-turbo-black.webp"
+  },
+  "VID_373B&PID_11E3": {
+   "name": "ATK F1 EXTREME 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-pink.webp"
+  },
+  "VID_373B&PID_11E4": {
+   "name": "ATK F1 Ultimate 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_11E5": {
+   "name": "ATK X1 EXTREME 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-metal-red.webp"
+  },
+  "VID_373B&PID_11E6": {
+   "name": "ATK68 V3",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-berry-DxSSlccY.webp"
+  },
+  "VID_373B&PID_11E7": {
+   "name": "ATK X1 Ultimate 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_11E8": {
+   "name": "ATK RS6",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_11E9": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_11EA": {
+   "name": "ATK RS6",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_11EB": {
+   "name": "ATK RS6 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-QalpxokY.webp"
+  },
+  "VID_373B&PID_11EC": {
+   "name": "ATK X1 Ultra Max 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_11ED": {
+   "name": "ATK F1 Ultra Max 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_11F0": {
+   "name": "ATK F1 LEVIATAN 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-lev.webp"
+  },
+  "VID_373B&PID_11F2": {
+   "name": "ATK A9 Ultra Max 2.0 Tri-Mode",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_11F3": {
+   "name": "ATK A9 NB ULTRA",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_11F5": {
+   "name": "ATK U2 Ultimate 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/sky-u2-v2-black.webp"
+  },
+  "VID_373B&PID_11F6": {
+   "name": "ATK U2 Mini 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/sky-u2-v2-white.webp"
+  },
+  "VID_373B&PID_11F7": {
+   "name": "ATK U2 Ultra Max 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_11F9": {
+   "name": "VXE R1 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_11FA": {
+   "name": "TV99",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/blue-BlP8E7yl.webp"
+  },
+  "VID_373B&PID_11FB": {
+   "name": "TV99",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/blue-BlP8E7yl.webp"
+  },
+  "VID_373B&PID_11FC": {
+   "name": "ATK60 RX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/atk60rx/black.webp"
+  },
+  "VID_373B&PID_11FF": {
+   "name": "YOGO 75 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/yogo75pro/white.webp"
+  },
+  "VID_373B&PID_1200": {
+   "name": "YOGO 75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/yogo75/white.webp"
+  },
+  "VID_373B&PID_1201": {
+   "name": "ATK Z1 Ultimate 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/z1/sky-z1-v2-black.webp"
+  },
+  "VID_373B&PID_1203": {
+   "name": "ATK N9 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-ultra-blue.webp"
+  },
+  "VID_373B&PID_1204": {
+   "name": "ATK N9 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-ultra-blue.webp"
+  },
+  "VID_373B&PID_1206": {
+   "name": "ATK EDGE75",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/edge75/white-translucent.webp"
+  },
+  "VID_373B&PID_1209": {
+   "name": "ATK RS6 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_120A": {
+   "name": "ATK A9 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_120B": {
+   "name": "ATK X1 EXTREME GT",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-metal-red.webp"
+  },
+  "VID_373B&PID_120C": {
+   "name": "ATK Horizon",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-line-CjwctLmc.webp"
+  },
+  "VID_373B&PID_120D": {
+   "name": "ATK Ghost EXTREME",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/ghost/black.webp"
+  },
+  "VID_373B&PID_120E": {
+   "name": "ATK Ghost Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/ghost/black.webp"
+  },
+  "VID_373B&PID_120F": {
+   "name": "ATK RS6 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6-plus/white.webp"
+  },
+  "VID_373B&PID_1210": {
+   "name": "ATK RS6 Ultra +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6-plus/white-shadow-warrior.webp"
+  },
+  "VID_373B&PID_1211": {
+   "name": "ATK A9 Ultimate 3.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1213": {
+   "name": "VXE V3 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/white.webp"
+  },
+  "VID_373B&PID_1214": {
+   "name": "VXE V3 PRO NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_1215": {
+   "name": "VXE V3 Plus",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_121F": {
+   "name": "VXE R1 S NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1220": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_1221": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_1222": {
+   "name": "ATK A9 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1223": {
+   "name": "ATK A9 2.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_1224": {
+   "name": "ATK A9 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_122B": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_1230": {
+   "name": "ATK Duckbill EXTREME",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/purple-DpbLwWsF.webp"
+  },
+  "VID_373B&PID_1231": {
+   "name": "ATK A87 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-dIkKrUSA.webp"
+  },
+  "VID_373B&PID_123A": {
+   "name": "ATK Ghost Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/ghost/black.webp"
+  },
+  "VID_373B&PID_1241": {
+   "name": "ATK A87 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a87/starry-night.webp"
+  },
+  "VID_373B&PID_1242": {
+   "name": "ATK A87 Ultra 2.4G",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a87/starry-night.webp"
+  },
+  "VID_373B&PID_1243": {
+   "name": "ATK A98 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/polar-region-DI5WLviO.webp"
+  },
+  "VID_373B&PID_1244": {
+   "name": "ATK A98 Ultra 2.4G",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/polar-region-DI5WLviO.webp"
+  },
+  "VID_373B&PID_1245": {
+   "name": "ATK A9 NB",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1247": {
+   "name": "ATK V75X Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v75x-ultra/jidi.png"
+  },
+  "VID_373B&PID_124B": {
+   "name": "ATK V75X Ultra 2.4G",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v75x-ultra/jidi.png"
+  },
+  "VID_373B&PID_124C": {
+   "name": "VXE R1 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_124D": {
+   "name": "VXE R1 S NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_124E": {
+   "name": "ATK ZERO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/zero/black.webp"
+  },
+  "VID_373B&PID_1250": {
+   "name": "ATK x QK Hex80",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/anode-gold-C8zLbEbV.webp"
+  },
+  "VID_373B&PID_1251": {
+   "name": "ATK A9 Mini +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1254": {
+   "name": "ATK RS8 Neo",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8neo/GlacierBlue.png"
+  },
+  "VID_373B&PID_1255": {
+   "name": "ATK RS8 Neo 2.4G",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8neo/GlacierBlue.png"
+  },
+  "VID_373B&PID_1256": {
+   "name": "ATK A9 Mini",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1257": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_1258": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_125A": {
+   "name": "ATK A9 Mini",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_125B": {
+   "name": "ATK RS6 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_125C": {
+   "name": "ATK RS6 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_1261": {
+   "name": "ATK N9 V2 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/1912054903.webp"
+  },
+  "VID_373B&PID_1262": {
+   "name": "ATK N9 V2 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/1912054903.webp"
+  },
+  "VID_373B&PID_1263": {
+   "name": "ATK A9 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1264": {
+   "name": "ATK A9 Pro Max 2.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1267": {
+   "name": "VELOTA FUZZY 60 V2",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/fuzzy60/gray.webp"
+  },
+  "VID_373B&PID_1268": {
+   "name": "ATK A9 Mini",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1269": {
+   "name": "ATK A9 Mini +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_126A": {
+   "name": "RS 63 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs63/black.webp"
+  },
+  "VID_373B&PID_126B": {
+   "name": "RS 63 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs63/black.webp"
+  },
+  "VID_373B&PID_126C": {
+   "name": "ATK U2 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_126D": {
+   "name": "ATK U2 Pro Max",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_126E": {
+   "name": "ATK F1 Ultra Max 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_126F": {
+   "name": "ATK A9 ULTRA MAX 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1270": {
+   "name": "ATK A9 Ultra Max 2.0 Tri-Mode",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1271": {
+   "name": "VXE R1",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1272": {
+   "name": "VXE R1 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1273": {
+   "name": "VXE R1 PRO MAX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1274": {
+   "name": "ATK X1 Ultra Max 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_127B": {
+   "name": "VXE V3 PRO Max",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_127C": {
+   "name": "ATK X1 Air +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/midnight-white.webp"
+  },
+  "VID_373B&PID_127E": {
+   "name": "ATK A9 Ultimate +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_127F": {
+   "name": "ATK A9 Air +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1282": {
+   "name": "ATK Duckbill ELITE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/duck-bill/silver.webp"
+  },
+  "VID_373B&PID_1285": {
+   "name": "ATK X1 EXTREME 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-metal-red.webp"
+  },
+  "VID_373B&PID_1286": {
+   "name": "ATK X1 Ultimate 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_1287": {
+   "name": "ATK A9 Ultimate +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1288": {
+   "name": "ATK A9 Air +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1289": {
+   "name": "ATK ZERO EX +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/zero/ice-transparent.webp"
+  },
+  "VID_373B&PID_128A": {
+   "name": "ATK Ghost EXTREME +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/ghost/black.webp"
+  },
+  "VID_373B&PID_128B": {
+   "name": "ATK Ghost Ultimate +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/ghost/black.webp"
+  },
+  "VID_373B&PID_128C": {
+   "name": "ATK U2 Ultimate 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/sky-u2-v2-black.webp"
+  },
+  "VID_373B&PID_128D": {
+   "name": "ATK U2 Mini 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/sky-u2-v2-white.webp"
+  },
+  "VID_373B&PID_128E": {
+   "name": "ATK A9 Mini +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_128F": {
+   "name": "ATK A9 ULTRA MAX 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1292": {
+   "name": "ATK A9 Ultimate +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1293": {
+   "name": "ATK A9 Air +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1294": {
+   "name": "RS6 Air Cyber",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_1295": {
+   "name": "RS7 Air Cyber",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_1296": {
+   "name": "ATK PHANTOM ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/phantom/border.webp"
+  },
+  "VID_373B&PID_1299": {
+   "name": "ATK X1 SE Nearlink",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_129A": {
+   "name": "VXE R1 PRO MAX 2.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_129B": {
+   "name": "ATK F1 V3 EXTREME +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-pink.webp"
+  },
+  "VID_373B&PID_129C": {
+   "name": "ATK F1 Ultimate 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_129D": {
+   "name": "ATK F1 V3 LEVIATAN +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-lev.webp"
+  },
+  "VID_373B&PID_129E": {
+   "name": "ATK ZERO +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/zero/black.webp"
+  },
+  "VID_373B&PID_129F": {
+   "name": "ATK Horizon",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-line-CjwctLmc.webp"
+  },
+  "VID_373B&PID_12A0": {
+   "name": "ATK RS8 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8neo/GlacierBlue.png"
+  },
+  "VID_373B&PID_12A1": {
+   "name": "ATK RS8 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8neo/GlacierBlue.png"
+  },
+  "VID_373B&PID_12A2": {
+   "name": "ATK X1 Air +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/midnight-white.webp"
+  },
+  "VID_373B&PID_12A6": {
+   "name": "VELOTA FUZZY 63",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/fuzzy63/silver.webp"
+  },
+  "VID_373B&PID_12A7": {
+   "name": "ATK F1 V3 ULTIMATE +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_12A8": {
+   "name": "ATK F1 V3 ULTIMATE +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/white-transparent.webp"
+  },
+  "VID_373B&PID_12A9": {
+   "name": "ATK F1 V3 ULTIMATE +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/white-transparent.webp"
+  },
+  "VID_373B&PID_12AB": {
+   "name": "ATK A9 NB ULTRA +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_12AC": {
+   "name": "Hex80 V2",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/anode-gold-C8zLbEbV.webp"
+  },
+  "VID_373B&PID_12AD": {
+   "name": "VELOTA NOTHING 68",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/nothing68/black.webp"
+  },
+  "VID_373B&PID_12AE": {
+   "name": "VELOTA NOTHING 68",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/nothing68/black.webp"
+  },
+  "VID_373B&PID_12AF": {
+   "name": "ATK Y9 Ultimate +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/y9/white.webp"
+  },
+  "VID_373B&PID_12B0": {
+   "name": "ATK Z1 Ultimate 2.0 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/z1/sky-z1-v2-black.webp"
+  },
+  "VID_373B&PID_12B3": {
+   "name": "ATK A9 Ultimate Silent",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_12B4": {
+   "name": "ATK X1 Ultimate 2.0 Silent",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_12BE": {
+   "name": "Hex80 V2",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/anode-gold-C8zLbEbV.webp"
+  },
+  "VID_373B&PID_12BF": {
+   "name": "VXE R1SE+ Silent",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_12C1": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green-iso.webp"
+  },
+  "VID_373B&PID_12C6": {
+   "name": "ATK A9 Wireless Charging",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black-gold.webp"
+  },
+  "VID_373B&PID_12CA": {
+   "name": "ATK RS8 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8neo/GlacierBlue.png"
+  },
+  "VID_373B&PID_12CB": {
+   "name": "ATK RS8 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8neo/GlacierBlue.png"
+  },
+  "VID_373B&PID_12CE": {
+   "name": "ATK PHANTOM ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/phantom/border.webp"
+  },
+  "VID_373B&PID_12CF": {
+   "name": "ATK RS6 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_12D0": {
+   "name": "ATK A9 NB ULTRA",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_12D2": {
+   "name": "VXE V3 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/white.webp"
+  },
+  "VID_373B&PID_12D3": {
+   "name": "ATK N9 V2 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-pro-white.webp"
+  },
+  "VID_373B&PID_12D4": {
+   "name": "ATK N9 V2 PRO",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-pro-white.webp"
+  },
+  "VID_373B&PID_12D5": {
+   "name": "ATK N9 V2 ULTRA",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-ultra-blue.webp"
+  },
+  "VID_373B&PID_12D6": {
+   "name": "ATK N9 V2 ULTRA",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/sound-mai-headset/n9-ultra-blue.webp"
+  },
+  "VID_373B&PID_12D9": {
+   "name": "ATK X1 ULTIMATE 2.0+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_12DC": {
+   "name": "VXE R1 SE+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_12DE": {
+   "name": "ATK X1 Ultra Max 2.0 + Tri-Mode",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_12E3": {
+   "name": "ATK U2 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/u2/black.webp"
+  },
+  "VID_373B&PID_12EB": {
+   "name": "EDGE 60HE ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/wolf-BnlWz3Nx.webp"
+  },
+  "VID_373B&PID_12EC": {
+   "name": "ATK X1 Air+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_12F1": {
+   "name": "ATK A9 Ultimate +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_12FA": {
+   "name": "ATK F1 V3 ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_12FC": {
+   "name": "VELOTA HALO 68",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/nothing68/black.webp"
+  },
+  "VID_373B&PID_12FD": {
+   "name": "VELOTA HALO 68",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/nothing68/black.webp"
+  },
+  "VID_373B&PID_12FE": {
+   "name": "ATK RS6 +",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6-plus/white.webp"
+  },
+  "VID_373B&PID_12FF": {
+   "name": "ATK X1 Ultra Max 2.0",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_1300": {
+   "name": "ATK A9 Plus NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1301": {
+   "name": "ATK A9 Pro Max 2.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1304": {
+   "name": "ATK F1 V3 ULTIMATE+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/white-transparent.webp"
+  },
+  "VID_373B&PID_1305": {
+   "name": "ATK A9 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_1306": {
+   "name": "VXE V3 PRO NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_1307": {
+   "name": "ATK F1 V3 ULTRA MAX",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_1308": {
+   "name": "ATK F1 V3 ULTIMATE+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_130A": {
+   "name": "ATK RS6 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6/rs6-air-black.webp"
+  },
+  "VID_373B&PID_130E": {
+   "name": "ATK X1 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_130F": {
+   "name": "ATK A9 SE 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_1310": {
+   "name": "VXE R1 S NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1311": {
+   "name": "VXE R1 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1312": {
+   "name": "ATK PHANTOM ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/phantom/border.webp"
+  },
+  "VID_373B&PID_1314": {
+   "name": "ATK A9 Ultimate",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1318": {
+   "name": "ATK RS7 Air PIKACHU Edition",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/pikachu.webp"
+  },
+  "VID_373B&PID_131A": {
+   "name": "ATK X1 S NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_132A": {
+   "name": "ATK F1 V3 PIKACHU Edition",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/pikachu.webp"
+  },
+  "VID_373B&PID_132B": {
+   "name": "MAD R+",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-DCbDiXsF.webp"
+  },
+  "VID_373B&PID_132C": {
+   "name": "ATK RS7 V3",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7v3/black.webp"
+  },
+  "VID_373B&PID_132D": {
+   "name": "ATK RS7 V3 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7v3/black.webp"
+  },
+  "VID_373B&PID_1330": {
+   "name": "ATK RS6 V2",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs6v2/meteorite-ash.webp"
+  },
+  "VID_373B&PID_1331": {
+   "name": "ATK ZERO + GENGAR EDITION",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/zero/gengar.webp"
+  },
+  "VID_373B&PID_1334": {
+   "name": "Hex80 V2",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/anode-gold-C8zLbEbV.webp"
+  },
+  "VID_373B&PID_1335": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_1336": {
+   "name": "ATK RS7 V2 Ultra",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/black-ts-eUyODUB8.webp"
+  },
+  "VID_373B&PID_1337": {
+   "name": "ATK A9 Plus 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1338": {
+   "name": "ATK A9 Pro Max 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1339": {
+   "name": "ATK RS7 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7-air/black-green.webp"
+  },
+  "VID_373B&PID_133B": {
+   "name": "ATK A9 Mini SPRIGATITO Edition",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/sprigatito.webp"
+  },
+  "VID_373B&PID_1340": {
+   "name": "ATK A9 MAG",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9-mag/rose-red.webp"
+  },
+  "VID_373B&PID_1341": {
+   "name": "ATK X1 MAG",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1-mag/metal-silver.webp"
+  },
+  "VID_373B&PID_1343": {
+   "name": "ATK A9 Air",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1344": {
+   "name": "ATK F1 V3 ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/sky-f1-v2-black.webp"
+  },
+  "VID_373B&PID_1345": {
+   "name": "ATK F1 V3 ULTIMATE+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/f1/white-transparent.webp"
+  },
+  "VID_373B&PID_134D": {
+   "name": "ATK A9 SE 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_134E": {
+   "name": "ATK A9 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9nearlink/white.webp"
+  },
+  "VID_373B&PID_134F": {
+   "name": "ATK A9 Plus 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1350": {
+   "name": "ATK A9 Pro Max 3.0 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/a9/black.webp"
+  },
+  "VID_373B&PID_1351": {
+   "name": "ATK RS8 Air GENGAR Edition",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs8/gengar.webp"
+  },
+  "VID_373B&PID_1352": {
+   "name": "RX75 Turbo",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rx75/silver.webp"
+  },
+  "VID_373B&PID_1358": {
+   "name": "VXE R1SE+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1359": {
+   "name": "VXE R1SE+ Silent",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_135B": {
+   "name": "VXE R1 S NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_135C": {
+   "name": "VXE R1 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_135D": {
+   "name": "VXE V3 NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/white.webp"
+  },
+  "VID_373B&PID_1366": {
+   "name": "VXE V3 Silent NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_1367": {
+   "name": "VXE V3 Pro Silent NK ",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/v3/black.webp"
+  },
+  "VID_373B&PID_1368": {
+   "name": "VXE R1 SE+",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/r1/black.webp"
+  },
+  "VID_373B&PID_1376": {
+   "name": "ATK X1 V3 SE NK",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/x1/sky-x1-v2-black.webp"
+  },
+  "VID_373B&PID_137A": {
+   "name": "ATK RS7 V3 Ultra",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/rs7v3/black.webp"
+  },
+  "VID_373B&PID_137E": {
+   "name": "ATK PHANTOM ULTIMATE",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/phantom/border.webp"
+  },
+  "VID_373B&PID_305F": {
+   "name": "ATK V100",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-CcNhTvL4.webp"
+  },
+  "VID_373B&PID_3060": {
+   "name": "ATK V100 Pro",
+   "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.35/static/white-CcNhTvL4.webp"
+  },
+  "VID_373B&PID_4287": {
+   "name": "TV108",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/tv108-skin/abyss-blue.webp"
+  },
+  "VID_373B&PID_4288": {
+   "name": "TV108",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/tv108-skin/abyss-blue.webp"
+  },
+  "VID_413D&PID_2131": {
+   "name": "keyLinker.AXEPro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/key-linker-pro/key-linker-pro-white.png"
+  },
+  "VID_413D&PID_2134": {
+   "name": "keyLinker.AXEPro",
+   "url": "https://bpcdn.atkgear.com/device/ossAssets/key-linker-pro/key-linker-pro-white.png"
+  }
+ }
+}

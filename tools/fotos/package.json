@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Ferramentas que montam drivers/fotos.json. npm install, depois veja tools/fotos/LEIA.md",
+  "dependencies": { "acorn": "^8.14.0" }
+}
