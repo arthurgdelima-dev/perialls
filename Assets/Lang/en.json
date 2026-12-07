@@ -290,5 +290,23 @@
   "update.rollbackFailed": "Couldn't go back to the previous version ({0}). Download the latest version from GitHub and extract it over this one.",
   "update.newDidNotStart": "The new version didn't open. Went back to the previous one; nothing was lost.",
   "update.done": "Perialls updated to v{0}.",
-  "update.restored": "The new version didn't work. Went back to v{0}."
+  "update.restored": "The new version didn't work. Went back to v{0}.",
+
+  "creator.nothingRecorded": "Nothing was recorded yet.",
+  "creator.noDevice": "Choose the device for the driver.",
+  "creator.mixedReports": "Control {0} uses a different packet type from the others. Record only controls from the same screen of the official software.",
+  "creator.needColors": "For color, record at least 3 different colors (e.g. red, green and blue).",
+  "creator.needOptions": "For {0}, record at least 2 different options.",
+  "creator.emptySample": "In {0}, one of the changes sent no packet. Check that the official software applied it.",
+  "creator.shapeChanged": "In {0}, the packets changed in number or size between recordings. Record again, changing one thing at a time.",
+  "creator.nothingChanged": "In {0}, every recording sent the same packets: nothing changed. Pick different values in the official software.",
+  "creator.manyCommands": "In {0}, {1} packets changed at the same time. A JSON driver can only send one command per control.",
+  "creator.ignoredBefore": "In {0}, {1} packet(s) before the command were left out. If the device does not respond in the test, it needs them.",
+  "creator.ignoredAfter": "In {0}, only the first packet after the command became \"save\"; {1} other(s) were left out.",
+  "creator.firstByteChanges": "In {0}, the first byte of the command changes. It must be fixed: record again changing only this control.",
+  "creator.unknownColorByte": "Byte {0} of the color command changes but does not follow any color. The device may use another color scale.",
+  "creator.colorNotFound": "Could not find red, green and blue in the command. Check that you picked the requested colors in the official software.",
+  "creator.optionLabel": "In {0}, every option needs a name (up to 40 letters).",
+  "creator.checksumInside": "In {0}, the checksum sits in the middle of the command, and the driver format only accepts it at the end.",
+  "creator.invalid": "The generated driver did not pass the rules: {0}"
 }
