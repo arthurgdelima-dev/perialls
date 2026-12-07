@@ -1,0 +1,117 @@
+{
+  "_origem": "Gerado pelo tools/CriarDriver a partir do código de iluminação do site oficial https://app.monsgeek.com (família de chip RY5088, a mesma do FUN60 PRO testado). Experimental: ainda não testado em cada modelo. Veja docs/drivers-pelo-site-da-marca.md.",
+  "name": "Teclado RY5088 (experimental)",
+  "devices": [
+    {
+      "vid": "0x3151",
+      "pid": "0x502F",
+      "model": "5075B V2 HE, 5087B V2 HE, AGK75 U2 e outros"
+    },
+    {
+      "vid": "0x3151",
+      "pid": "0x5033",
+      "model": "FF101, GV10M-8K, GV8M-8K e outros"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA213",
+      "model": "VK MAG75 Lite"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA216",
+      "model": "VK MAG 75, VK MAG75 Pro"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA219",
+      "model": "VK99 Gaming"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA225",
+      "model": "VK MAG68"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA228",
+      "model": "NB68"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA236",
+      "model": "NB68 Max"
+    },
+    {
+      "vid": "0x374A",
+      "pid": "0xA242",
+      "model": "Mecha 75"
+    },
+    {
+      "vid": "0x379A",
+      "pid": "0x1803",
+      "model": "GEO65HE, HTK1860, HTK1860UA e outros"
+    },
+    {
+      "vid": "0x38EE",
+      "pid": "0x0009",
+      "model": "FUN68 ISO, Shine68"
+    },
+    {
+      "vid": "0x046A",
+      "pid": "0x012D",
+      "model": "MX8.2"
+    }
+  ],
+  "interface": {
+    "usagePage": "0xFFFF",
+    "usage": "0x02",
+    "reportId": 0,
+    "reportLength": 64,
+    "type": "feature"
+  },
+  "checksum": "ff-minus-sum",
+  "controls": {
+    "color": {
+      "bytes": "07 {effect} {speed} {brightness} 08 {r} {g} {b}",
+      "checksumAt": 8
+    },
+    "brightness": {
+      "bytes": "07 {effect} {speed} {brightness} 08 {r} {g} {b}",
+      "checksumAt": 8,
+      "options": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "default": "4"
+    },
+    "speed": {
+      "bytes": "07 {effect} {speed} {brightness} 08 {r} {g} {b}",
+      "checksumAt": 8,
+      "options": {
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "4": 1,
+        "5": 0
+      },
+      "default": "3"
+    },
+    "effect": {
+      "bytes": "07 {effect} {speed} {brightness} 08 {r} {g} {b}",
+      "checksumAt": 8,
+      "options": {
+        "Estático": 1,
+        "Respiração": 2,
+        "Ondulação": 5,
+        "Gotas de chuva": 6,
+        "Cobra": 7,
+        "Reação ao toque": 8
+      },
+      "default": "Estático"
+    }
+  }
+}

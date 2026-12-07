@@ -1,5 +1,29 @@
 {
   "format": 1,
-  "drivers": [],
-  "openrgb": { "file": "openrgb.json", "sha256": "05ec4c12928586ddd4a54a1728a2a439037179385a5d9356d920a121f803e7f7" }
+  "drivers": [
+    {
+      "name": "Teclado RY5088 (experimental)",
+      "file": "ry5088-teclados.json",
+      "version": "0.1.0",
+      "sha256": "af2cd318353c38be915dd9b7f6c9026d90797007859c554cc1a353d4566b6e12",
+      "devices": [
+        "VID_3151&PID_502F",
+        "VID_3151&PID_5033",
+        "VID_374A&PID_A213",
+        "VID_374A&PID_A216",
+        "VID_374A&PID_A219",
+        "VID_374A&PID_A225",
+        "VID_374A&PID_A228",
+        "VID_374A&PID_A236",
+        "VID_374A&PID_A242",
+        "VID_379A&PID_1803",
+        "VID_38EE&PID_0009",
+        "VID_046A&PID_012D"
+      ]
+    }
+  ],
+  "openrgb": {
+    "file": "openrgb.json",
+    "sha256": "05ec4c12928586ddd4a54a1728a2a439037179385a5d9356d920a121f803e7f7"
+  }
 }
