@@ -155,3 +155,33 @@ public class DriverCreatorTests
         Assert.Equal(2, packets[1].Packet.ReportId);
     }
 }
+
+public class DriverCreatorSharedTests
+{
+    private static DriverCreator.Packet P(params byte[] d) => new(true, 0, d);
+
+    [Fact]
+    public void ControlsOnTheSameCommandShareTheirBytes()
+    {
+        // Cor e brilho no mesmo comando 0x07: na gravação da cor o brilho estava em 3.
+        var result = DriverCreator.Create(new DriverCreator.Input("Teste", ["VID_1234&PID_ABCD"], 0xFF00, null,
+        [
+            new("color",
+            [
+                new("vermelho", [P(0x07, 0x03, 0xFF, 0x00, 0x00)]) { Color = (255, 0, 0) },
+                new("verde", [P(0x07, 0x03, 0x00, 0xFF, 0x00)]) { Color = (0, 255, 0) },
+                new("azul", [P(0x07, 0x03, 0x00, 0x00, 0xFF)]) { Color = (0, 0, 255) },
+            ]),
+            new("brightness",
+            [
+                new("1", [P(0x07, 0x01, 0xFF, 0xFF, 0xFF)]),
+                new("3", [P(0x07, 0x03, 0xFF, 0xFF, 0xFF)]),
+                new("4", [P(0x07, 0x04, 0xFF, 0xFF, 0xFF)]),
+            ]),
+        ]));
+        var json = System.Text.Json.Nodes.JsonNode.Parse(result.Json)!;
+        Assert.Equal("07 {brightness} {r} {g} {b}", json["controls"]!["color"]!["bytes"]!.GetValue<string>());
+        Assert.Equal("07 {brightness} {r} {g} {b}", json["controls"]!["brightness"]!["bytes"]!.GetValue<string>());
+        Assert.Equal("3", json["controls"]!["brightness"]!["default"]!.GetValue<string>());
+    }
+}

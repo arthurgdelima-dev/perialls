@@ -43,15 +43,17 @@ public static class DriverCreator
         var reportLength = 0;
         var anyChecksum = false;
 
-        foreach (var recording in input.Recordings)
+        var analyzed = input.Recordings.Select(r => (Recording: r, Found: Analyze(r, warnings))).ToList();
+        var defaults = ShareVariables(analyzed.Select(a => a.Found).ToList());
+
+        foreach (var (recording, found) in analyzed)
         {
-            var found = Analyze(recording, warnings);
             kind ??= (found.Command.Feature, found.Command.ReportId);
             Require(kind == (found.Command.Feature, found.Command.ReportId), Lang.T("creator.mixedReports", recording.Key));
             reportLength = Math.Max(reportLength, found.ReportLength);
             anyChecksum |= found.ChecksumAt != null;
 
-            var control = new JsonObject { ["bytes"] = found.Bytes };
+            var control = new JsonObject { ["bytes"] = Join(found.Tokens, found.ChecksumAt, recording.Key) };
             if (recording.Label is { Length: > 0 } label)
                 control["label"] = label;
             if (found.ChecksumAt is { } at)
@@ -64,6 +66,8 @@ public static class DriverCreator
                         ? sets[recording.Key]
                         : new JsonObject(sets.Select(kv => KeyValuePair.Create(kv.Key, (JsonNode?)kv.Value)));
                 control["options"] = list;
+                if (defaults.TryGetValue(recording.Key, out var initial))
+                    control["default"] = initial;
             }
             controls[recording.Key] = control;
 
@@ -102,8 +106,55 @@ public static class DriverCreator
     }
 
     // O que foi descoberto para um controle.
-    private sealed record Found(Packet Command, string Bytes, int ReportLength, int? ChecksumAt,
+    private sealed record Found(string Key, Packet Command, string?[] Tokens, int ReportLength, int? ChecksumAt,
         List<(string Label, Dictionary<string, int> Sets)>? Options, Packet? Save);
+
+    // Vários controles no mesmo comando (ex.: cor, brilho e efeito no 0x07): o byte que é variável num
+    // controle fica fixo nos outros, porque só ele mudou naquela gravação. Aqui ele vira a variável em todos,
+    // senão mudar a cor voltaria o brilho ao valor da gravação. A opção inicial de cada controle é a que
+    // estava ligada enquanto os outros eram gravados. Devolve o nome da opção inicial de cada controle.
+    private static Dictionary<string, string> ShareVariables(List<Found> found)
+    {
+        var defaults = new Dictionary<string, string>();
+        foreach (var group in found.GroupBy(f => (f.Tokens[0], f.Tokens.Length, f.ChecksumAt)))
+        {
+            var variables = new Dictionary<int, string>();
+            foreach (var f in group)
+                for (var p = 0; p < f.Tokens.Length; p++)
+                    if (f.Tokens[p] is { } t && t.StartsWith('{'))
+                        variables.TryAdd(p, t);
+
+            foreach (var f in group)
+            {
+                for (var p = 0; p < f.Tokens.Length; p++)
+                {
+                    if (!variables.TryGetValue(p, out var name) || f.Tokens[p] == name || f.Tokens[p]!.StartsWith('{'))
+                        continue;
+                    var seen = Convert.ToInt32(f.Tokens[p], 16);
+                    f.Tokens[p] = name;
+
+                    // A opção do outro controle que tem esse valor vira a inicial dele.
+                    var variable = name.Trim('{', '}');
+                    var owner = group.FirstOrDefault(o => o.Options?.Any(op => op.Sets.ContainsKey(variable)) == true);
+                    var start = owner?.Options!.FirstOrDefault(op => op.Sets.GetValueOrDefault(variable, -1) == seen).Label;
+                    if (start != null)
+                        defaults.TryAdd(owner!.Key, start);
+                }
+            }
+        }
+        return defaults;
+    }
+
+    // Os bytes do driver: até o último que não é zero fixo; o checksum fica depois (o app calcula).
+    private static string Join(string?[] tokens, int? checksumAt, string key)
+    {
+        var end = 1;
+        for (var p = 0; p < tokens.Length; p++)
+            if (tokens[p] != "00" && p != checksumAt)
+                end = p + 1;
+        Require(checksumAt == null || checksumAt >= end, Lang.T("creator.checksumInside", key));
+        return string.Join(' ', tokens.Take(end));
+    }
 
     private static Found Analyze(Recording recording, List<string> warnings)
     {
@@ -195,15 +246,8 @@ public static class DriverCreator
         }
 
         // O app completa com zeros: os zeros fixos do fim não precisam ir no driver.
-        // O checksum fica depois do comando (o app calcula e põe no lugar dele).
-        var end = 1;
-        for (var p = 0; p < length; p++)
-            if (tokens[p] != "00" && p != checksumAt)
-                end = p + 1;
-        Require(checksumAt == null || checksumAt >= end, Lang.T("creator.checksumInside", key));
-        var bytes = string.Join(' ', tokens.Take(end));
         var save = after.FirstOrDefault();
-        return new Found(command, bytes, length, checksumAt, options, save);
+        return new Found(key, command, tokens, length, checksumAt, options, save);
     }
 
     // Alguns programas mandam o mesmo pacote duas vezes seguidas: conta uma só.
@@ -228,6 +272,38 @@ public static class DriverCreator
     {
         if (!condition)
             throw new DriverException(message);
+    }
+
+    // ---- Arquivo de gravação (o que o assistente ou um script grava, para gerar o driver depois) ----
+    // { "name": "...", "devices": ["VID_...&PID_..."], "usagePage": "0xFFFF", "usage": "0x02",
+    //   "recordings": [ { "key": "color", "samples": [ { "label": "vermelho", "color": "#FF0000",
+    //     "packets": [ { "feature": true, "reportId": 0, "bytes": "07 01 ..." } ] } ] } ] }
+    public static Input ReadRecording(string json)
+    {
+        var root = JsonNode.Parse(json) ?? throw new DriverException(Lang.T("creator.nothingRecorded"));
+        int Number(string? text) => text is { } t && t.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
+            ? Convert.ToInt32(t[2..], 16) : int.Parse(text ?? "0");
+        byte[] Bytes(string? text) => (text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(h => Convert.ToByte(h, 16)).ToArray();
+
+        var recordings = new List<Recording>();
+        foreach (var r in root["recordings"]?.AsArray() ?? [])
+        {
+            var samples = new List<Sample>();
+            foreach (var s in r!["samples"]?.AsArray() ?? [])
+            {
+                var packets = (s!["packets"]?.AsArray() ?? []).Select(p => new Packet(
+                    p!["feature"]?.GetValue<bool>() ?? true, (byte)(p["reportId"]?.GetValue<int>() ?? 0), Bytes(p["bytes"]?.GetValue<string>()))).ToList();
+                (byte, byte, byte)? color = s["color"]?.GetValue<string>() is { Length: 7 } hex
+                    ? (Convert.ToByte(hex[1..3], 16), Convert.ToByte(hex[3..5], 16), Convert.ToByte(hex[5..7], 16))
+                    : null;
+                samples.Add(new Sample(s["label"]?.GetValue<string>() ?? "", packets) { Color = color });
+            }
+            recordings.Add(new Recording(r["key"]?.GetValue<string>() ?? "", samples, r["label"]?.GetValue<string>()));
+        }
+        var usage = root["usage"]?.GetValue<string>();
+        return new Input(root["name"]?.GetValue<string>() ?? "",
+            (root["devices"]?.AsArray() ?? []).Select(d => d!.GetValue<string>()).ToList(),
+            Number(root["usagePage"]?.GetValue<string>()), usage == null ? null : Number(usage), recordings);
     }
 
     // ---- Gravações do espião dos sites oficiais (tools/hid-espiao.js, salvarTudo()) ----

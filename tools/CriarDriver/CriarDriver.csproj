@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Gera um driver JSON a partir de um arquivo de gravação (veja JsonDrivers/DriverCreator.cs).
+       Como usar: veja tools/CriarDriver/Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Perialls.csproj" />
+  </ItemGroup>
+
+</Project>

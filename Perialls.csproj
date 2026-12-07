@@ -19,9 +19,10 @@
     <PackageReference Include="System.Management" Version="8.0.0" />
   </ItemGroup>
 
-  <!-- Os testes (tests/Perialls.Tests) são um projeto à parte: não entram no executável. -->
+  <!-- Os testes (tests/Perialls.Tests) e o CriarDriver (tools/) são projetos à parte: não entram no executável. -->
   <ItemGroup>
     <Compile Remove="tests\**" />
+    <Compile Remove="tools\**" />
     <!-- Os testes também conferem partes internas (ex.: a comparação da cor lida de volta). -->
     <InternalsVisibleTo Include="Perialls.Tests" />
   </ItemGroup>
