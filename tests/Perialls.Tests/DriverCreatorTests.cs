@@ -135,25 +135,6 @@ public class DriverCreatorTests
         ])));
         Assert.Contains("01", ex.Message);
     }
-
-    [Fact]
-    public void ReadsTheSpyLog()
-    {
-        var log = """
-        [
-          {"acao":"cor-vermelho","tipo":"ENVIA feature","reportId":0,"bytes":"07 ff 00 00"},
-          {"acao":"cor-vermelho","tipo":"RECEBE feature","reportId":0,"bytes":"07 ff 00 00"},
-          {"acao":"hz-1000","tipo":"ENVIA output","reportId":2,"bytes":"0a 03"}
-        ]
-        """;
-        var packets = DriverCreator.ReadSpyLog(log);
-        Assert.Equal(2, packets.Count);
-        Assert.Equal("cor-vermelho", packets[0].Action);
-        Assert.True(packets[0].Packet.Feature);
-        Assert.Equal(new byte[] { 0x07, 0xFF, 0x00, 0x00 }, packets[0].Packet.Data);
-        Assert.False(packets[1].Packet.Feature);
-        Assert.Equal(2, packets[1].Packet.ReportId);
-    }
 }
 
 public class DriverCreatorSharedTests

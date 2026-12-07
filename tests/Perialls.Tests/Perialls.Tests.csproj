@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Perialls.csproj" />
+    <!-- O criador de drivers mora na ferramenta, fora do app. -->
+    <ProjectReference Include="..\..\tools\CriarDriver\CriarDriver.csproj" />
   </ItemGroup>
 
 </Project>

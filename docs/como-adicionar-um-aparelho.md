@@ -46,8 +46,8 @@ Também dá para ver no sistema:
 A ideia é observar o que o software oficial manda para o aparelho quando você muda **uma coisa de cada
 vez**, e comparar os pacotes.
 
-- **Software da marca que roda no navegador (WebHID):** use o [`tools/hid-espiao.js`](../tools/hid-espiao.js).
-  Ele só observa e anota os pacotes, sem mandar nada sozinho. Instruções no começo do arquivo.
+- **Software da marca que roda no navegador (WebHID):** leia o código do site em vez de capturar,
+  como explicado em [drivers-pelo-site-da-marca.md](drivers-pelo-site-da-marca.md).
 - **Programa instalado no Windows:** [Wireshark](https://www.wireshark.org) com USBPcap.
 - **Linux:** Wireshark com o módulo `usbmon` (`sudo modprobe usbmon`).
 
