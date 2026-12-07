@@ -300,5 +300,23 @@
   "update.rollbackFailed": "Couldn't go back to the previous version ({0}). Download the latest version from GitHub and extract it over this one.",
   "update.newDidNotStart": "The new version didn't open. Went back to the previous one; nothing was lost.",
   "update.done": "Perialls updated to v{0}.",
-  "update.restored": "The new version didn't work. Went back to v{0}."
+  "update.restored": "The new version didn't work. Went back to v{0}.",
+
+  "audio.title": "Equalizer:",
+  "audio.off": "Off",
+  "audio.custom": "Custom",
+  "audio.adjust": "Adjust",
+  "audio.intensity": "Intensity",
+  "audio.setup": "Turn on equalizer",
+  "audio.setupNote": "Uses Equalizer APO (free). Asks for administrator once and needs a restart.",
+  "audio.unavailable": "The equalizer needs PipeWire, which wasn't found on this system.",
+  "audio.downloading": "Downloading Equalizer APO…",
+  "audio.setupHint": "In the Equalizer APO installer, tick your audio output (headset or speakers) and restart the computer. Then open Perialls and pick a mode.",
+  "audio.badDownload": "the downloaded file isn't the official installer (the checksum doesn't match).",
+  "audio.notInstalled": "Equalizer APO isn't installed.",
+  "audio.noPermission": "no permission to save in {0}. Reinstall Equalizer APO or allow writing to that folder.",
+  "audio.noPipeWireNode": "PipeWire didn't create the equalizer output. Check that PipeWire is running.",
+  "audio.applied": "Equalizer: {0} ({1}%).",
+  "audio.turnedOff": "Equalizer off.",
+  "audio.failed": "Couldn't apply the equalizer: {0}"
 }

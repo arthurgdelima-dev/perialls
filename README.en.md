@@ -26,6 +26,7 @@ It does not replace the brands' apps (G Hub, Synapse etc.). It is just a simple 
 | Extra features through drivers | Devices with a driver in [`drivers/`](drivers), downloaded by the app itself |
 | Sync RGB | The same color on every RGB device, in one click |
 | Profiles | Color, DPI, polling rate and lighting of every device, applied in one click |
+| Sound equalizer | Any audio output (Windows: Equalizer APO, downloaded by the app; Linux: PipeWire, nothing to install) |
 
 ## How to use
 
@@ -87,6 +88,26 @@ the app uses the system language.
 
 Hover over a card to **hide** a device you don't want to see. The eye button in the sidebar shows the
 hidden ones again. The hidden list is kept in `%AppData%\Perialls\ocultos.txt` (on Linux, `~/.config/Perialls/ocultos.txt`).
+
+### Sound equalizer
+
+Audio output cards (headset, speakers) have the **equalizer**: ready-made modes (Music, Game, Movie,
+Voice and More bass), an **intensity** from 0 to 100% and, under *Adjust*, 10 bands to tweak by hand
+(becomes "Custom"). It applies to all system sound and keeps working with Perialls closed. Perialls
+doesn't process audio: it only writes the settings of a free engine.
+
+- **Windows:** uses [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). If it isn't
+  installed, *Turn on equalizer* downloads the official installer (the hash is checked) and opens it. It
+  asks for administrator once: tick your audio output in its window and restart. Perialls only writes
+  `perialls.txt` in the Equalizer APO folder and adds `Include: perialls.txt` to `config.txt`, keeping
+  whatever you already had.
+- **Linux:** uses PipeWire. The first time, the file
+  `~/.config/pipewire/pipewire.conf.d/perialls-equalizador.conf` creates the **Perialls (equalizador)**
+  output, PipeWire restarts (sound drops for a moment) and it becomes the default output. After that,
+  changes are instant. To remove it, delete that file and restart PipeWire.
+
+Modes live in [`Assets/Audio/modos.json`](Assets/Audio/modos.json) (gain in dB per band). Want to
+suggest a new mode? Send a Pull Request.
 
 ### Profiles
 

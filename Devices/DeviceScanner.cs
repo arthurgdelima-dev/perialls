@@ -285,6 +285,8 @@ public static class DeviceScanner
                 Battery = battery,
                 SortOrder = 5,
                 IsBluetooth = isBluetooth,
+                // Saídas de som ganham o equalizador (o mesmo para todas: ele vale para o sistema).
+                Equalizer = audio.IsInput || AudioEngine.Current == null ? null : EqualizerView.Shared,
             };
         }
 
@@ -406,7 +408,8 @@ public enum PartClass { Keyboard, Mouse, Controller, Audio, Bluetooth, Other }
 //   Serial: número de série USB, quando o aparelho informa (separa dois aparelhos iguais nos perfis).
 //   IsInternal: ligado por dentro do PC (Windows: no "contêiner" do próprio computador).
 public sealed record Part(PartClass Class, string Name, string? BusName = null, bool IsUsb = false,
-    string? HardwareId = null, string? VendorId = null, string? Icon = null, string? Serial = null, bool IsInternal = false);
+    string? HardwareId = null, string? VendorId = null, string? Icon = null, string? Serial = null, bool IsInternal = false,
+    bool IsInput = false);
 
 // As partes de um mesmo aparelho físico, com o status e a bateria que o sistema informa.
 public sealed record PartGroup(List<Part> Parts, string Status, string Battery);

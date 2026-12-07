@@ -100,7 +100,9 @@ public static class WindowsDevices
             HardwareId: HardwareId(p.Id),
             VendorId: FindVendor(p.Id),
             Serial: FindSerial(p.Id),
-            IsInternal: p.IsInternal)).ToList();
+            IsInternal: p.IsInternal,
+            // Saídas de som: SWD\MMDEVAPI\{0.0.0.00000000}.{...}; entradas (microfones): {0.0.1.00000000}.
+            IsInput: p.Id.Contains(@"\{0.0.1.", StringComparison.Ordinal))).ToList();
 
         return new PartGroup(converted, status, battery);
     }
