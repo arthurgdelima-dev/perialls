@@ -300,22 +300,5 @@
   "update.rollbackFailed": "Não deu para voltar a versão anterior ({0}). Baixe a última versão no GitHub e extraia por cima.",
   "update.newDidNotStart": "A versão nova não abriu. Voltei para a anterior; nada foi perdido.",
   "update.done": "Perialls atualizado para a v{0}.",
-  "update.restored": "A versão nova não funcionou. Voltei para a v{0}.",
-
-  "creator.nothingRecorded": "Nada foi gravado ainda.",
-  "creator.noDevice": "Escolha o aparelho do driver.",
-  "creator.mixedReports": "O controle {0} usa outro tipo de pacote que os demais. Grave só os controles de uma mesma tela do software oficial.",
-  "creator.needColors": "Para a cor, grave pelo menos 3 cores diferentes (ex.: vermelho, verde e azul).",
-  "creator.needOptions": "Para {0}, grave pelo menos 2 opções diferentes.",
-  "creator.emptySample": "Em {0}, uma das mudanças não mandou nenhum pacote. Confira se o software oficial aplicou a mudança.",
-  "creator.shapeChanged": "Em {0}, os pacotes mudaram de quantidade ou de tamanho entre as gravações. Grave de novo mudando só uma coisa de cada vez.",
-  "creator.nothingChanged": "Em {0}, os pacotes foram iguais em todas as gravações: nada mudou. Escolha valores diferentes no software oficial.",
-  "creator.manyCommands": "Em {0}, {1} pacotes mudaram ao mesmo tempo. Um driver JSON só sabe mandar um comando por controle.",
-  "creator.ignoredBefore": "Em {0}, {1} pacote(s) antes do comando não entraram no driver. Se o aparelho não responder no teste, ele precisa deles.",
-  "creator.ignoredAfter": "Em {0}, só o primeiro pacote depois do comando virou o \"salvar\"; {1} outro(s) ficaram de fora.",
-  "creator.firstByteChanges": "Em {0}, o primeiro byte do comando muda. Ele precisa ser fixo: grave de novo mudando só esse controle.",
-  "creator.unknownColorByte": "O byte {0} do comando de cor muda, mas não acompanha nenhuma das cores. O aparelho pode usar cores em outra escala.",
-  "creator.colorNotFound": "Não achei o vermelho, o verde e o azul no comando. Confira se as cores escolhidas no software oficial foram as pedidas.",
-  "creator.optionLabel": "Em {0}, toda opção precisa de um nome (até 40 letras).",
-  "creator.invalid": "O driver gerado não passou nas regras: {0}"
+  "update.restored": "A versão nova não funcionou. Voltei para a v{0}."
 }

@@ -3,7 +3,7 @@
 Como o driver oficial conversa com o teclado, para usarmos no Perialls.
 
 **De onde veio:** capturas do driver web oficial (https://app.monsgeek.com) feitas com
-[tools/hid-espiao.js](../tools/hid-espiao.js), conferidas com o código JavaScript do próprio site
+um registrador de pacotes WebHID no navegador (já removido do projeto), conferidas com o código JavaScript do próprio site
 (arquivos `index.js`, `97aa4548.js` e `e11937a0.js`, baixados em 28/10/2026). Só usamos o que o site
 oficial manda para este modelo.
 

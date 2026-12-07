@@ -6,7 +6,7 @@ Como o driver oficial conversa com os mouses de chip Compx, para usarmos no Peri
 **De onde veio:** leitura do código JavaScript do driver web oficial ATK V HUB (https://hub.atk.pro,
 versão 3.2.29, arquivo `filter-BRWy5Cag.js`, baixado em 29/10/2026). **Ainda não foi conferido com
 capturas de um mouse de verdade.** Quem tiver um desses mouses pode confirmar com
-[tools/hid-espiao.js](../tools/hid-espiao.js) aberto no hub.atk.pro.
+o Wireshark (USBPcap no Windows, `usbmon` no Linux) enquanto usa o hub.atk.pro.
 
 ## Aparelhos
 

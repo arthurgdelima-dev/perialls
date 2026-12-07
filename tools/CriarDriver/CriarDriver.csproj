@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Gera um driver JSON a partir de um arquivo de gravação (veja JsonDrivers/DriverCreator.cs).
+  <!-- Gera um driver JSON a partir de um arquivo de gravação (veja DriverCreator.cs, nesta pasta; ele não vai no app).
        Como usar: veja tools/CriarDriver/Program.cs. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

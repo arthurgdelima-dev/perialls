@@ -33,8 +33,8 @@ public static class DriverCreator
 
     public static Result Create(Input input)
     {
-        Require(input.Recordings.Count > 0, Lang.T("creator.nothingRecorded"));
-        Require(input.HardwareIds.Count > 0, Lang.T("creator.noDevice"));
+        Require(input.Recordings.Count > 0, Msg("nothingRecorded"));
+        Require(input.HardwareIds.Count > 0, Msg("noDevice"));
 
         var warnings = new List<string>();
         var controls = new JsonObject();
@@ -49,7 +49,7 @@ public static class DriverCreator
         foreach (var (recording, found) in analyzed)
         {
             kind ??= (found.Command.Feature, found.Command.ReportId);
-            Require(kind == (found.Command.Feature, found.Command.ReportId), Lang.T("creator.mixedReports", recording.Key));
+            Require(kind == (found.Command.Feature, found.Command.ReportId), Msg("mixedReports", recording.Key));
             reportLength = Math.Max(reportLength, found.ReportLength);
             anyChecksum |= found.ChecksumAt != null;
 
@@ -101,7 +101,7 @@ public static class DriverCreator
 
         // As mesmas regras de qualquer driver: se não passar, não é usado.
         if (Driver.Load(System.Text.Encoding.UTF8.GetBytes(json), isLocal: true, out var error) == null)
-            throw new DriverException(Lang.T("creator.invalid", error));
+            throw new DriverException(Msg("invalid", error));
         return new Result(json, warnings);
     }
 
@@ -161,30 +161,30 @@ public static class DriverCreator
         var isColor = key == "color";
         var samples = recording.Samples.Select(s => s with { Packets = Collapse(s.Packets) }).ToList();
         Require(samples.Count >= (isColor ? 3 : 2), Lang.T(isColor ? "creator.needColors" : "creator.needOptions", key));
-        Require(samples.All(s => s.Packets.Count > 0), Lang.T("creator.emptySample", key));
+        Require(samples.All(s => s.Packets.Count > 0), Msg("emptySample", key));
         if (isColor)
-            Require(samples.All(s => s.Color != null), Lang.T("creator.needColors", key));
+            Require(samples.All(s => s.Color != null), Msg("needColors", key));
 
         // Todas as amostras precisam ter os mesmos pacotes, na mesma ordem, mudando só o conteúdo.
         var first = samples[0].Packets;
         Require(samples.All(s => s.Packets.Count == first.Count
                 && s.Packets.Zip(first).All(p => p.First.Feature == p.Second.Feature && p.First.ReportId == p.Second.ReportId
                     && p.First.Data.Length == p.Second.Data.Length)),
-            Lang.T("creator.shapeChanged", key));
+            Msg("shapeChanged", key));
 
         var varying = Enumerable.Range(0, first.Count)
             .Where(i => samples.Any(s => !s.Packets[i].Data.AsSpan().SequenceEqual(first[i].Data)))
             .ToList();
-        Require(varying.Count > 0, Lang.T("creator.nothingChanged", key));
-        Require(varying.Count == 1, Lang.T("creator.manyCommands", key, varying.Count));
+        Require(varying.Count > 0, Msg("nothingChanged", key));
+        Require(varying.Count == 1, Msg("manyCommands", key, varying.Count));
 
         var index = varying[0];
         var command = first[index];
         if (index > 0)
-            warnings.Add(Lang.T("creator.ignoredBefore", key, index));
+            warnings.Add(Msg("ignoredBefore", key, index));
         var after = first.Skip(index + 1).ToList();
         if (after.Count > 1)
-            warnings.Add(Lang.T("creator.ignoredAfter", key, after.Count - 1));
+            warnings.Add(Msg("ignoredAfter", key, after.Count - 1));
 
         var rows = samples.Select(s => s.Packets[index].Data).ToList();
         var length = rows[0].Length;
@@ -200,7 +200,7 @@ public static class DriverCreator
                 tokens[p] = column[0].ToString("X2");
                 continue;
             }
-            Require(p > 0, Lang.T("creator.firstByteChanges", key));
+            Require(p > 0, Msg("firstByteChanges", key));
 
             if (isColor)
             {
@@ -220,14 +220,14 @@ public static class DriverCreator
                 continue;
             }
 
-            Require(!isColor, Lang.T("creator.unknownColorByte", p));
+            Require(!isColor, Msg("unknownColorByte", p));
             var name = variables.Count == 0 ? key : $"{key}{variables.Count + 1}";
             variables.Add((p, name));
             tokens[p] = "{" + name + "}";
         }
 
         if (isColor)
-            Require(tokens.Contains("{r}") && tokens.Contains("{g}") && tokens.Contains("{b}"), Lang.T("creator.colorNotFound"));
+            Require(tokens.Contains("{r}") && tokens.Contains("{g}") && tokens.Contains("{b}"), Msg("colorNotFound"));
 
         // Opções: cada amostra é uma opção, com o valor de cada variável nela.
         List<(string, Dictionary<string, int>)>? options = null;
@@ -237,7 +237,7 @@ public static class DriverCreator
             foreach (var (sample, row) in samples.Zip(rows))
             {
                 var label = sample.Label.Trim();
-                Require(label.Length is > 0 and <= 40, Lang.T("creator.optionLabel", key));
+                Require(label.Length is > 0 and <= 40, Msg("optionLabel", key));
                 if (options.Any(o => o.Item1 == label))
                     continue; // a mesma opção gravada duas vezes
                 options.Add((label, variables.ToDictionary(v => v.Name, v => (int)row[v.Position])));
@@ -279,7 +279,7 @@ public static class DriverCreator
     //     "packets": [ { "feature": true, "reportId": 0, "bytes": "07 01 ..." } ] } ] } ] }
     public static Input ReadRecording(string json)
     {
-        var root = JsonNode.Parse(json) ?? throw new DriverException(Lang.T("creator.nothingRecorded"));
+        var root = JsonNode.Parse(json) ?? throw new DriverException(Msg("nothingRecorded"));
         int Number(string? text) => text is { } t && t.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
             ? Convert.ToInt32(t[2..], 16) : int.Parse(text ?? "0");
         byte[] Bytes(string? text) => (text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(h => Convert.ToByte(h, 16)).ToArray();
@@ -305,22 +305,26 @@ public static class DriverCreator
             Number(root["usagePage"]?.GetValue<string>()), usage == null ? null : Number(usage), recordings);
     }
 
-    // ---- Gravações do espião dos sites oficiais (tools/hid-espiao.js, salvarTudo()) ----
-
-    // Cada pacote enviado com o nome da ação marcada com marca('...'). Os recebidos ficam de fora.
-    public static List<(string Action, Packet Packet)> ReadSpyLog(string json)
+    // Mensagens da ferramenta (só para quem cria drivers, por isso ficam aqui e não nos textos do app).
+    static readonly Dictionary<string, string> Messages = new()
     {
-        var list = new List<(string, Packet)>();
-        foreach (var item in JsonNode.Parse(json)?.AsArray() ?? [])
-        {
-            var type = item?["tipo"]?.GetValue<string>() ?? "";
-            if (!type.StartsWith("ENVIA"))
-                continue;
-            var data = (item!["bytes"]?.GetValue<string>() ?? "")
-                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                .Select(h => Convert.ToByte(h, 16)).ToArray();
-            list.Add((item["acao"]?.GetValue<string>() ?? "", new Packet(type.EndsWith("feature"), (byte)(item["reportId"]?.GetValue<int>() ?? 0), data)));
-        }
-        return list;
-    }
+        ["nothingRecorded"] = "Nada foi gravado ainda.",
+        ["noDevice"] = "Escolha o aparelho do driver.",
+        ["mixedReports"] = "O controle {0} usa outro tipo de pacote que os demais. Grave só os controles de uma mesma tela do software oficial.",
+        ["needColors"] = "Para a cor, grave pelo menos 3 cores diferentes (ex.: vermelho, verde e azul).",
+        ["needOptions"] = "Para {0}, grave pelo menos 2 opções diferentes.",
+        ["emptySample"] = "Em {0}, uma das mudanças não mandou nenhum pacote. Confira se o software oficial aplicou a mudança.",
+        ["shapeChanged"] = "Em {0}, os pacotes mudaram de quantidade ou de tamanho entre as gravações. Grave de novo mudando só uma coisa de cada vez.",
+        ["nothingChanged"] = "Em {0}, os pacotes foram iguais em todas as gravações: nada mudou. Escolha valores diferentes no software oficial.",
+        ["manyCommands"] = "Em {0}, {1} pacotes mudaram ao mesmo tempo. Um driver JSON só sabe mandar um comando por controle.",
+        ["ignoredBefore"] = "Em {0}, {1} pacote(s) antes do comando não entraram no driver. Se o aparelho não responder no teste, ele precisa deles.",
+        ["ignoredAfter"] = "Em {0}, só o primeiro pacote depois do comando virou o \"salvar\"; {1} outro(s) ficaram de fora.",
+        ["firstByteChanges"] = "Em {0}, o primeiro byte do comando muda. Ele precisa ser fixo: grave de novo mudando só esse controle.",
+        ["unknownColorByte"] = "O byte {0} do comando de cor muda, mas não acompanha nenhuma das cores. O aparelho pode usar cores em outra escala.",
+        ["colorNotFound"] = "Não achei o vermelho, o verde e o azul no comando. Confira se as cores escolhidas no software oficial foram as pedidas.",
+        ["optionLabel"] = "Em {0}, toda opção precisa de um nome (até 40 letras).",
+        ["invalid"] = "O driver gerado não passou nas regras: {0}",
+    };
+
+    static string Msg(string key, params object[] args) => string.Format(Messages[key], args);
 }

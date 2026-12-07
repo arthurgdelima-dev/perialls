@@ -10,7 +10,7 @@ ele é lido, e os comandos são reescritos por nós.
 1. Baixar o site (o `index.js` e os arquivos que ele importa).
 2. Achar a lista de aparelhos (VID, PID, nome do modelo) e qual "família" de código cada modelo usa.
 3. Ler a função que monta o comando (ex.: `setLightSetting`) e anotar o que vai em cada byte.
-4. Escrever uma gravação (o mesmo formato do assistente, veja `JsonDrivers/DriverCreator.cs`).
+4. Escrever uma gravação (o mesmo formato do assistente, veja `tools/CriarDriver/DriverCreator.cs`).
 5. `dotnet run --project tools/CriarDriver -- gravacao.json` gera o driver, que passa pelas mesmas
    regras de qualquer driver (comandos proibidos, tamanho, checksum).
 
