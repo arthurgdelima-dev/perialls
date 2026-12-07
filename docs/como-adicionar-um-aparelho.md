@@ -84,6 +84,7 @@ Comece copiando o [`drivers/_modelo.json`](../drivers/_modelo.json). Os campos:
 | `delayMs` | Espera mínima entre dois comandos (0 a 2000 ms). |
 | `defaults` | Valores iniciais de variáveis que não são controles. |
 | `controls` | Os controles que aparecem no cartão. |
+| `identify` e `modelIds` | Opcionais, para códigos USB divididos entre modelos que falam comandos diferentes. `identify` é o comando que pergunta o modelo (`bytes`, `checksumAt` e `idAt`: as posições do byte baixo e do alto do ID na resposta). `modelIds`, em cada aparelho, lista os IDs aceitos. O app pergunta uma vez e só usa o driver nesses modelos. |
 | `save` | Opcional. Comando que grava a configuração na memória do aparelho (`bytes` e, se precisar, `checksumAt`). O app manda depois de cada mudança, para valer mesmo sem o app. Passa pelas mesmas regras dos controles. |
 
 Cada controle tem `bytes`: o pacote, com números hex (`07`) e variáveis entre chaves (`{brightness}`).
