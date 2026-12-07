@@ -1,0 +1,80 @@
+{
+  "_origem": "Gerado pelo tools/CriarDriver a partir do código dos mouses com chip CH585 do site oficial https://app.monsgeek.com (lido, não executado). Experimental: ainda não testado no aparelho. Troca a tabela de níveis de DPI do mouse pelos níveis abaixo. Veja docs/drivers-pelo-site-da-marca.md.",
+  "name": "Mouse RY 8K (experimental)",
+  "devices": [
+    {
+      "vid": "0x374A",
+      "pid": "0xA328",
+      "model": "VK M5 PRO"
+    },
+    {
+      "vid": "0x391D",
+      "pid": "0x1004",
+      "model": "Dragonfly 3 Pro Max"
+    },
+    {
+      "vid": "0x391D",
+      "pid": "0x1008",
+      "model": "Dragonfly Y2 Pro Max V2"
+    },
+    {
+      "vid": "0x391D",
+      "pid": "0x102F",
+      "model": "Dragonfly F1 V2 Ultra"
+    },
+    {
+      "vid": "0x391D",
+      "pid": "0x1015",
+      "model": "Dragonfly F1 V2 Pro Max"
+    },
+    {
+      "vid": "0x391D",
+      "pid": "0x1028",
+      "model": "Dragonfly 3 Ultra"
+    },
+    {
+      "vid": "0x25AA",
+      "pid": "0x4019",
+      "model": "SPK9618"
+    },
+    {
+      "vid": "0x38A9",
+      "pid": "0x0019",
+      "model": "G75"
+    }
+  ],
+  "interface": {
+    "usagePage": "0xFFFF",
+    "usage": "0x02",
+    "reportId": 0,
+    "reportLength": 64,
+    "type": "feature"
+  },
+  "checksum": "ff-minus-sum",
+  "controls": {
+    "dpi": {
+      "bytes": "10 00 {dpi} 05 00 00 00 00 90 01 20 03 40 06 80 0C 00 19 00 00 00 00 00 00 90 01 20 03 40 06 80 0C 00 19 00 00 00 00 00 00 FF 00 00 00 FF 00 00 00 FF FF FF 00 00 FF FF",
+      "checksumAt": 7,
+      "options": {
+        "400 DPI": 0,
+        "800 DPI": 1,
+        "1600 DPI": 2,
+        "3200 DPI": 3,
+        "6400 DPI": 4
+      }
+    },
+    "pollingRate": {
+      "bytes": "08 {pollingRate}",
+      "checksumAt": 7,
+      "options": {
+        "125 Hz": 8,
+        "250 Hz": 4,
+        "500 Hz": 2,
+        "1000 Hz": 1,
+        "2000 Hz": 132,
+        "4000 Hz": 130,
+        "8000 Hz": 129
+      }
+    }
+  }
+}
