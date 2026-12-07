@@ -300,5 +300,23 @@
   "update.rollbackFailed": "Não deu para voltar a versão anterior ({0}). Baixe a última versão no GitHub e extraia por cima.",
   "update.newDidNotStart": "A versão nova não abriu. Voltei para a anterior; nada foi perdido.",
   "update.done": "Perialls atualizado para a v{0}.",
-  "update.restored": "A versão nova não funcionou. Voltei para a v{0}."
+  "update.restored": "A versão nova não funcionou. Voltei para a v{0}.",
+
+  "audio.title": "Equalizador:",
+  "audio.off": "Desligado",
+  "audio.custom": "Personalizado",
+  "audio.adjust": "Ajustar",
+  "audio.intensity": "Intensidade",
+  "audio.setup": "Ativar equalizador",
+  "audio.setupNote": "Usa o Equalizer APO (gratuito). Pede administrador uma vez e precisa reiniciar o computador.",
+  "audio.unavailable": "O equalizador precisa do PipeWire, que não foi encontrado neste sistema.",
+  "audio.downloading": "Baixando o Equalizer APO…",
+  "audio.setupHint": "No instalador do Equalizer APO, marque a sua saída de áudio (fone ou caixas) e reinicie o computador. Depois, abra o Perialls e escolha um modo.",
+  "audio.badDownload": "o arquivo baixado não é o instalador oficial (o código de conferência não bate).",
+  "audio.notInstalled": "o Equalizer APO não está instalado.",
+  "audio.noPermission": "sem permissão para salvar em {0}. Reinstale o Equalizer APO ou dê permissão de escrita nessa pasta.",
+  "audio.noPipeWireNode": "o PipeWire não criou a saída do equalizador. Confira se o PipeWire está rodando.",
+  "audio.applied": "Equalizador: {0} ({1}%).",
+  "audio.turnedOff": "Equalizador desligado.",
+  "audio.failed": "Não deu para aplicar o equalizador: {0}"
 }

@@ -26,6 +26,7 @@ Não substitui os apps das marcas (G Hub, Synapse etc.). É só uma tela simples
 | Funções extras por driver | Aparelhos com driver em [`drivers/`](drivers), baixado pelo próprio app |
 | Sincronizar RGB | A mesma cor em todos os aparelhos com RGB, com um clique |
 | Perfis | Cor, DPI, Hz e iluminação de todos os aparelhos, aplicados com um clique |
+| Equalizador de som | Qualquer saída de áudio (Windows: Equalizer APO, baixado pelo app; Linux: PipeWire, sem instalar nada) |
 
 ## Como usar
 
@@ -87,6 +88,26 @@ idioma do sistema.
 
 Passe o mouse num cartão para **ocultar** um aparelho que você não quer ver. O botão do olho na barra
 lateral mostra os ocultos de novo. A lista de ocultos fica em `%AppData%\Perialls\ocultos.txt` (no Linux, `~/.config/Perialls/ocultos.txt`).
+
+### Equalizador de som
+
+Os cartões de saída de áudio (fone, caixas) têm o **equalizador**: modos prontos (Música, Jogo, Filme,
+Voz e Mais graves), uma **intensidade** de 0 a 100% e, em *Ajustar*, 10 faixas para mexer à mão (vira
+"Personalizado"). Ele vale para o som do sistema todo e continua funcionando com o Perialls fechado.
+O Perialls não processa som: ele só escreve a configuração de um motor gratuito.
+
+- **Windows:** usa o [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). Se ele não estiver
+  instalado, o botão *Ativar equalizador* baixa o instalador oficial (o hash é conferido) e abre. Ele pede
+  administrador uma vez: marque a sua saída de áudio na janela dele e reinicie o computador. O Perialls
+  escreve só o `perialls.txt` na pasta do Equalizer APO e põe `Include: perialls.txt` no `config.txt`,
+  sem apagar o que você já tinha.
+- **Linux:** usa o PipeWire. Na primeira vez, o arquivo
+  `~/.config/pipewire/pipewire.conf.d/perialls-equalizador.conf` cria a saída **Perialls (equalizador)**,
+  o PipeWire reinicia (o som some por um instante) e ela vira a saída padrão. Depois, as mudanças são
+  na hora. Para tirar, apague esse arquivo e reinicie o PipeWire.
+
+Os modos ficam em [`Assets/Audio/modos.json`](Assets/Audio/modos.json) (ganho em dB por faixa). Quer
+sugerir um modo novo? Mande um Pull Request.
 
 ### Perfis
 

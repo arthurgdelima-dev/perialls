@@ -1,0 +1,16 @@
+{
+  "_comment": "Modos do equalizador. Cada modo tem um ganho em dB para cada faixa de 'bands' (Hz), na mesma ordem. Use ganhos moderados (até +6 dB): o Perialls baixa o volume geral (pré-amplificador) para o som não distorcer.",
+  "bands": [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+  "modes": [
+    { "id": "music", "name": { "pt-BR": "Música", "en": "Music" },
+      "gains": [3, 2.5, 1.5, 0, -0.5, 0, 0.5, 1.5, 2.5, 3] },
+    { "id": "game", "name": { "pt-BR": "Jogo", "en": "Game" },
+      "gains": [-2, -1.5, -1, -0.5, 0, 1, 2.5, 4, 3, 1] },
+    { "id": "movie", "name": { "pt-BR": "Filme", "en": "Movie" },
+      "gains": [4, 3.5, 2, 0, -0.5, 0.5, 2, 2, 1.5, 1] },
+    { "id": "voice", "name": { "pt-BR": "Voz", "en": "Voice" },
+      "gains": [-4, -3, -1.5, 0, 1.5, 3, 3.5, 2.5, 0.5, -1] },
+    { "id": "bass", "name": { "pt-BR": "Mais graves", "en": "More bass" },
+      "gains": [6, 5, 3.5, 1.5, 0, 0, 0, 0, 0, 0] }
+  ]
+}

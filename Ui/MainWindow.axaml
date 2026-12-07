@@ -544,6 +544,68 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
+
+                                                <!-- Equalizador de som: só nas saídas de áudio. Vale para o sistema todo. -->
+                                                <StackPanel IsVisible="{Binding HasEqualizer}" Margin="0,6,0,0">
+                                                    <StackPanel DataContext="{Binding Equalizer}">
+                                                        <TextBlock Classes="value" Margin="0,0,0,4">
+                                                            <Run Text="{local:T audio.title}"/><Run Text=" "/><Run Text="{Binding ModeLabel}" FontWeight="SemiBold"/>
+                                                        </TextBlock>
+
+                                                        <StackPanel IsVisible="{Binding NeedsSetup}">
+                                                            <TextBlock Text="{local:T audio.setupNote}" FontSize="10" Foreground="#6A6A75"
+                                                                       TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,4"/>
+                                                            <Button Content="{local:T audio.setup}" Click="EqualizerSetup_Click"
+                                                                    Classes="ghost pill" HorizontalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <TextBlock IsVisible="{Binding IsUnavailable}" Text="{local:T audio.unavailable}"
+                                                                   FontSize="10" Foreground="#6A6A75" TextWrapping="Wrap" TextAlignment="Center"/>
+
+                                                        <StackPanel IsVisible="{Binding IsReady}">
+                                                            <ItemsControl ItemsSource="{Binding ModeChoices}" HorizontalAlignment="Center">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <WrapPanel HorizontalAlignment="Center"/>
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <Button Content="{Binding Label}" Click="EqualizerMode_Click"
+                                                                                Classes="ghost pill" Classes.current="{Binding IsCurrent}"/>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+
+                                                            <ToggleButton Content="{local:T audio.adjust}" IsChecked="{Binding ShowBands}"
+                                                                          Classes="ghost" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                            <StackPanel IsVisible="{Binding ShowBands}">
+                                                                <TextBlock Classes="value" Margin="0,4,0,0">
+                                                                    <Run Text="{local:T audio.intensity}"/><Run Text=" "/><Run Text="{Binding Intensity}" FontWeight="SemiBold"/><Run Text="%"/>
+                                                                </TextBlock>
+                                                                <Slider Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                                                                        Value="{Binding Intensity, Mode=TwoWay}" Margin="4,0"/>
+                                                                <ItemsControl ItemsSource="{Binding Bands}" HorizontalAlignment="Center">
+                                                                    <ItemsControl.ItemsPanel>
+                                                                        <ItemsPanelTemplate>
+                                                                            <StackPanel Orientation="Horizontal"/>
+                                                                        </ItemsPanelTemplate>
+                                                                    </ItemsControl.ItemsPanel>
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <StackPanel Width="21" ToolTip.Tip="{Binding Tip}">
+                                                                                <Slider Orientation="Vertical" Height="90" Minimum="-12" Maximum="12"
+                                                                                        TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                                                                        Value="{Binding Gain, Mode=TwoWay}" HorizontalAlignment="Center"/>
+                                                                                <TextBlock Text="{Binding Label}" FontSize="9" Foreground="#8A8A95"
+                                                                                           HorizontalAlignment="Center"/>
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </StackPanel>
                                             </StackPanel>
                                         </Grid>
                                     </Border>

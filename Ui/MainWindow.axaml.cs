@@ -43,6 +43,8 @@ public partial class MainWindow : Window
         ShowProfiles();
         Opened += async (_, _) => await RefreshAsync();
         Opened += async (_, _) => await CheckUpdateAsync();
+        EqualizerView.Shared.Message += ShowEqualizerMessage;
+        Closed += (_, _) => EqualizerView.Shared.Message -= ShowEqualizerMessage;
     }
 
     private async void Refresh_Click(object? sender, RoutedEventArgs e) => await RefreshAsync();
@@ -153,6 +155,7 @@ public partial class MainWindow : Window
     {
         var showHidden = ShowHiddenBox.IsChecked == true;
         DeviceList.ItemsSource = _devices.Where(d => showHidden || !d.IsHidden).ToList();
+        EqualizerView.Shared.Refresh(); // ex.: o Equalizer APO acabou de ser instalado
     }
 
     private void ShowHidden_Changed(object? sender, RoutedEventArgs e) => ShowDevices();
@@ -728,6 +731,26 @@ public partial class MainWindow : Window
         device.ReportRateHz = hz;
         UserSettings.Current.Remember(device, s => s.ReportRateHz = hz);
     }
+
+    // ---- Equalizador de som ----
+
+    private void EqualizerMode_Click(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is EqChoice { Equalizer: var equalizer, Id: var mode })
+            equalizer.SelectMode(mode);
+    }
+
+    // Windows sem o Equalizer APO: baixa o instalador oficial e abre.
+    private async void EqualizerSetup_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button button)
+            button.IsEnabled = false;
+        await EqualizerView.Shared.SetupAsync();
+        if (sender is Button again)
+            again.IsEnabled = true;
+    }
+
+    private void ShowEqualizerMessage(string text) => Dispatcher.UIThread.Post(() => StatusText.Text = text);
 
     // Quantos cartões cabem por linha: cada um tem pelo menos 240 px de largura.
     private void Cards_SizeChanged(object? sender, SizeChangedEventArgs e)

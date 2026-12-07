@@ -29,6 +29,10 @@ public sealed class DeviceInfo : INotifyPropertyChanged
     public string? RgbLocation { get; set; }
     public bool HasRgb => RgbLocation != null || OpenRgbSupported || HasKeyboardLighting || DriverHasColor || Lamps != null;
 
+    // Equalizador de som, só nas saídas de áudio (o mesmo objeto em todas).
+    public EqualizerView? Equalizer { get; set; }
+    public bool HasEqualizer => Equalizer != null;
+
     // Fala o padrão HID LampArray (Iluminação Dinâmica): cor em qualquer marca, sem driver nem OpenRGB.
     public LampArray.Target? Lamps { get; set; }
 

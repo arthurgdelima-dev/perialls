@@ -28,6 +28,9 @@ public sealed class UserSettings
 
     public Dictionary<string, DeviceSettings> Devices { get; set; } = [];
 
+    // Equalizador de som (um só para o sistema). Vazio = nunca mexeu.
+    public AudioSettings? Audio { get; set; }
+
     // A última escolha num aparelho. Chave: o código USB (ex.: "VID_046D&PID_4093").
     public DeviceSettings For(DeviceInfo device)
     {

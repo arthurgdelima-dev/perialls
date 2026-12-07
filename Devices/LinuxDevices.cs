@@ -93,7 +93,10 @@ public static class LinuxDevices
             var key = FindUsbDevice(path) ?? path;
             if (!groups.TryGetValue(key, out var group))
                 groups[key] = group = new Group();
-            group.Parts.Add(new Part(PartClass.Audio, name));
+            // Sem nenhum "pcm...p" (playback), a placa só grava: é entrada, sem equalizador.
+            var plays = Directory.Exists($"/proc/asound/card{number}")
+                && Directory.EnumerateDirectories($"/proc/asound/card{number}", "pcm*p").Any();
+            group.Parts.Add(new Part(PartClass.Audio, name, IsInput: !plays));
             group.Paths.Add(path);
         }
     }
