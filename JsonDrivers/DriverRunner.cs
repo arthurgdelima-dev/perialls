@@ -74,6 +74,47 @@ public static class DriverRunner
         }
     }
 
+    // Pergunta ao aparelho qual modelo ele é (comando "identify" do driver). Só lê: manda o pedido e lê a
+    // resposta. Devolve null se não deu para perguntar (ocupado, sem permissão, resposta estranha).
+    public static int? Identify(Driver driver, DeviceInfo device)
+    {
+        if (driver.IdentifyCommand is not { } identify || !driver.UsesFeatureReport)
+            return null;
+        var request = driver.Build(identify, new Dictionary<string, int>());
+        foreach (var id in driver.HardwareIds.Where(device.HardwareIds.Contains))
+        {
+            foreach (var candidate in DeviceList.Local.GetHidDevices(Convert.ToInt32(id[4..8], 16), Convert.ToInt32(id[^4..], 16)))
+            {
+                var length = ReportLength(candidate, feature: true);
+                if (length < driver.ReportLength + 1 || !HasUsage(candidate, driver.UsagePage, driver.Usage) || !candidate.TryOpen(out HidStream stream))
+                    continue;
+                using (stream)
+                {
+                    try
+                    {
+                        var buffer = new byte[length];
+                        buffer[0] = driver.ReportId;
+                        request.CopyTo(buffer, 1);
+                        stream.SetFeature(buffer);
+                        Thread.Sleep(20);
+                        var answer = new byte[length];
+                        answer[0] = driver.ReportId;
+                        stream.GetFeature(answer);
+                        // A resposta repete o comando no primeiro byte (o [0] do buffer é o report ID).
+                        if (answer[1] != request[0])
+                            continue;
+                        return answer[1 + driver.IdAt.Low] | answer[1 + driver.IdAt.High] << 8;
+                    }
+                    catch
+                    {
+                        // Tenta a próxima interface.
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
     private static int ReportLength(HidDevice d, bool feature)
     {
         try { return feature ? d.GetMaxFeatureReportLength() : d.GetMaxOutputReportLength(); }

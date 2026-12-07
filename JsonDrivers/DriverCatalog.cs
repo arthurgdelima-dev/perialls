@@ -48,6 +48,9 @@ public static class DriverCatalog
     // teclado, porque vários modelos usam o mesmo PID, e isso um JSON não faz.)
     public static readonly HashSet<string> BuiltInDevices = [MonsGeekKeyboard.HardwareId];
 
+    // ID do modelo de cada aparelho, lido uma vez (só para drivers com "identify").
+    private static readonly Dictionary<string, int?> ModelIdCache = [];
+
     // Valores atuais dos controles de cada aparelho (brilho, efeito...), guardados enquanto o app está aberto.
     private static readonly Dictionary<string, Dictionary<string, int>> Values = [];
 
@@ -222,6 +225,16 @@ public static class DriverCatalog
         var installedFile = hasBuiltIn ? null
             : entry?.File ?? Loaded.FirstOrDefault(kv => kv.Value.HardwareIds.Overlaps(device.HardwareIds)).Key;
         var driver = local ?? (installedFile != null ? Loaded.GetValueOrDefault(installedFile) : null);
+
+        // Código USB dividido entre modelos: o driver só vale se o aparelho disser que é um dos modelos dele.
+        if (driver != null && driver.NeedsModelId(device.HardwareIds))
+        {
+            if (!ModelIdCache.TryGetValue(device.Key, out var modelId) && (modelId = DriverRunner.Identify(driver, device)) != null)
+                ModelIdCache[device.Key] = modelId;
+            if (!driver.Accepts(device.HardwareIds, modelId))
+                driver = null;
+        }
+
         if (driver != null)
         {
             device.Driver = driver;

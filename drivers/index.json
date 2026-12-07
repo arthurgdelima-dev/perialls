@@ -4,8 +4,8 @@
     {
       "name": "Teclado RY5088 (experimental)",
       "file": "ry5088-teclados.json",
-      "version": "0.1.0",
-      "sha256": "af2cd318353c38be915dd9b7f6c9026d90797007859c554cc1a353d4566b6e12",
+      "version": "0.2.0",
+      "sha256": "2bd7b398202c47200e69b4e1290acc96ce87832643dbaac881a839003f849ff8",
       "devices": [
         "VID_3151&PID_502F",
         "VID_3151&PID_5033",
@@ -18,7 +18,47 @@
         "VID_374A&PID_A242",
         "VID_379A&PID_1803",
         "VID_38EE&PID_0009",
-        "VID_046A&PID_012D"
+        "VID_046A&PID_012D",
+        "VID_3151&PID_5029",
+        "VID_3151&PID_5030",
+        "VID_3151&PID_5025",
+        "VID_3151&PID_502E",
+        "VID_38EE&PID_0001"
+      ]
+    },
+    {
+      "name": "Mouse RY 8K (experimental)",
+      "file": "ry-mouses-8k.json",
+      "version": "0.1.0",
+      "sha256": "df214c94e7252c53712da719eb651a9202047de32ad3301c5b035c120078cb49",
+      "devices": [
+        "VID_374A&PID_A328",
+        "VID_391D&PID_1004",
+        "VID_391D&PID_1008",
+        "VID_391D&PID_102F",
+        "VID_391D&PID_1015",
+        "VID_391D&PID_1028",
+        "VID_25AA&PID_4019",
+        "VID_38A9&PID_0019"
+      ]
+    },
+    {
+      "name": "Mouse RY (experimental)",
+      "file": "ry-mouses.json",
+      "version": "0.1.0",
+      "sha256": "190a316e379212df4ed5eba06c988b789114e66ec4b05d480a944fab0749aa84",
+      "devices": [
+        "VID_3151&PID_503A",
+        "VID_374A&PID_A310"
+      ]
+    },
+    {
+      "name": "Mouse RY b\u00e1sico (experimental)",
+      "file": "ry-mouses-basico.json",
+      "version": "0.1.0",
+      "sha256": "85c33545d991d4651b299caddcd61c421743dc76f805748d3fd0d1ec4f16cc40",
+      "devices": [
+        "VID_3151&PID_5043"
       ]
     }
   ],

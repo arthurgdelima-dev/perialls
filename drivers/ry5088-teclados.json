@@ -1,5 +1,5 @@
 {
-  "_origem": "Gerado pelo tools/CriarDriver a partir do código de iluminação do site oficial https://app.monsgeek.com (família de chip RY5088, a mesma do FUN60 PRO testado). Experimental: ainda não testado em cada modelo. Veja docs/drivers-pelo-site-da-marca.md.",
+  "_origem": "Gerado pelo tools/CriarDriver a partir do código de iluminação do site oficial https://app.monsgeek.com (família de chip RY5088, a mesma do FUN60 PRO testado). Nos códigos USB divididos entre modelos de famílias diferentes (com \"modelIds\"), o app pergunta o modelo ao teclado (comando 0x8F, só leitura) e só usa o driver nos modelos desta família. Experimental: ainda não testado em cada modelo. Veja docs/drivers-pelo-site-da-marca.md.",
   "name": "Teclado RY5088 (experimental)",
   "devices": [
     {
@@ -61,6 +61,132 @@
       "vid": "0x046A",
       "pid": "0x012D",
       "model": "MX8.2"
+    },
+    {
+      "vid": "0x3151",
+      "pid": "0x5029",
+      "modelIds": [
+        2116,
+        2220,
+        2278,
+        2338,
+        2344,
+        2352,
+        2554,
+        2653,
+        2699,
+        2708,
+        2711,
+        2723,
+        2737,
+        2749,
+        2762,
+        2763,
+        2802,
+        2834,
+        2848,
+        2866,
+        2879,
+        2883,
+        2899,
+        2912,
+        2929,
+        2939,
+        2942,
+        2957,
+        3075,
+        3091,
+        3099,
+        3113,
+        3131,
+        9999
+      ],
+      "model": "5087S V2 HE, Blend HE, DEEP68 e outros"
+    },
+    {
+      "vid": "0x3151",
+      "pid": "0x5030",
+      "modelIds": [
+        2247,
+        2306,
+        2307,
+        2387,
+        2398,
+        2410,
+        2426,
+        2447,
+        2510,
+        2527,
+        2574,
+        2594,
+        2634,
+        2637,
+        2642,
+        2652,
+        2669,
+        2671,
+        2677,
+        2679,
+        2683,
+        2703,
+        2704,
+        2709,
+        2710,
+        2712,
+        2721,
+        2731,
+        2740,
+        2761,
+        2766,
+        2769,
+        2770,
+        2772,
+        2775,
+        2776,
+        2785,
+        2793,
+        2795,
+        2808,
+        2835,
+        2852,
+        2865,
+        2881,
+        2887,
+        2893,
+        2916,
+        2938,
+        2976,
+        3036,
+        3040,
+        3108,
+        3112,
+        3906
+      ],
+      "model": "B98, Beat68-keyboard, Beat75 e outros"
+    },
+    {
+      "vid": "0x3151",
+      "pid": "0x5025",
+      "modelIds": [
+        2578
+      ],
+      "model": "DEEP68"
+    },
+    {
+      "vid": "0x3151",
+      "pid": "0x502E",
+      "modelIds": [
+        2299
+      ],
+      "model": "FUN60"
+    },
+    {
+      "vid": "0x38EE",
+      "pid": "0x0001",
+      "modelIds": [
+        3853
+      ],
+      "model": "FUN60 Ultra TMR"
     }
   ],
   "interface": {
@@ -113,5 +239,13 @@
       },
       "default": "Estático"
     }
+  },
+  "identify": {
+    "bytes": "8F",
+    "checksumAt": 7,
+    "idAt": [
+      1,
+      2
+    ]
   }
 }

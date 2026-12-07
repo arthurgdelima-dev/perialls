@@ -145,14 +145,13 @@ public static class DriverCreator
         return defaults;
     }
 
-    // Os bytes do driver: até o último que não é zero fixo; o checksum fica depois (o app calcula).
+    // Os bytes do driver: até o último que não é zero fixo. O checksum vai como "00" (o app calcula).
     private static string Join(string?[] tokens, int? checksumAt, string key)
     {
         var end = 1;
         for (var p = 0; p < tokens.Length; p++)
             if (tokens[p] != "00" && p != checksumAt)
                 end = p + 1;
-        Require(checksumAt == null || checksumAt >= end, Lang.T("creator.checksumInside", key));
         return string.Join(' ', tokens.Take(end));
     }
 

@@ -166,7 +166,9 @@
   "driver.delay": "\"delayMs\" precisa ser de 0 a {0}",
   "driver.controls": "\"controls\" precisa ter de 1 a {0} controles",
   "driver.defaultsName": "nome inválido em \"defaults\": {0}",
-  "driver.checksumAt": "\"{0}\": \"checksumAt\" precisa vir depois dos bytes do comando e caber no pacote",
+  "driver.checksumAt": "\"{0}\": \"checksumAt\" precisa vir depois dos bytes do comando (ou num 00 dentro dele) e caber no pacote",
+  "driver.modelIds": "\"modelIds\": até 200 números de 0 a 65535",
+  "driver.identify": "\"identify\" precisa de bytes fixos e de \"idAt\" com as duas posições do ID na resposta; e é obrigatório quando algum aparelho tem \"modelIds\"",
   "driver.tooLong": "\"{0}\": o comando é maior que \"reportLength\"",
   "driver.commandVariable": "\"{0}\": o primeiro byte (o comando) precisa ser fixo, não uma variável",
   "driver.commandBlocked": "\"{0}\": o comando {1} é proibido para este fabricante (firmware, reset ou mapa de teclas)",
@@ -315,6 +317,5 @@
   "creator.unknownColorByte": "O byte {0} do comando de cor muda, mas não acompanha nenhuma das cores. O aparelho pode usar cores em outra escala.",
   "creator.colorNotFound": "Não achei o vermelho, o verde e o azul no comando. Confira se as cores escolhidas no software oficial foram as pedidas.",
   "creator.optionLabel": "Em {0}, toda opção precisa de um nome (até 40 letras).",
-  "creator.checksumInside": "Em {0}, o checksum fica no meio do comando, e o formato de driver só aceita no fim.",
   "creator.invalid": "O driver gerado não passou nas regras: {0}"
 }

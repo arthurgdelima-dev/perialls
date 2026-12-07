@@ -33,6 +33,19 @@ public sealed class Driver
     // Comando que grava na memória do aparelho (opcional). Vai depois de cada mudança.
     public DriverControl? SaveCommand { get; private init; }
 
+    // Para códigos USB divididos entre modelos: o comando que pergunta o modelo, onde ler o ID na resposta
+    // (byte baixo, byte alto) e quais IDs este driver aceita em cada código. Sem entrada: vale para todos.
+    public DriverControl? IdentifyCommand { get; private init; }
+    public (int Low, int High) IdAt { get; private init; }
+    public Dictionary<string, HashSet<int>> ModelIds { get; private init; } = [];
+
+    // O driver vale para este aparelho? Sem lista de modelos, sim; com lista, só se o ID lido estiver nela.
+    public bool Accepts(IEnumerable<string> hardwareIds, int? modelId) =>
+        hardwareIds.Any(id => HardwareIds.Contains(id)
+            && (!ModelIds.TryGetValue(id, out var accepted) || (modelId is { } m && accepted.Contains(m))));
+
+    public bool NeedsModelId(IEnumerable<string> hardwareIds) => hardwareIds.Any(ModelIds.ContainsKey);
+
     // Valores iniciais de todas as variáveis ({r}, {brightness}...), antes de você mexer.
     public IReadOnlyDictionary<string, int> InitialValues { get; private init; } = new Dictionary<string, int>();
 
@@ -63,6 +76,31 @@ public sealed class Driver
         [0x373B] = [0x05, 0x07, 0x09, 0x0D, 0x13],
         [0x3554] = [0x05, 0x07, 0x09, 0x0D, 0x13],
     };
+
+    // Aparelhos com drivers gerados lendo o site da marca: só os comandos que lemos e conferimos podem
+    // ir para eles. Qualquer outro é recusado, mesmo que a marca não esteja em BlockedCommands.
+    // (Nos mouses RY o 0x10 é o DPI, mas nos teclados da mesma marca é o FN: a lista por aparelho resolve.)
+    private static readonly Dictionary<string, byte[]> AllowedCommands = BuildAllowed();
+
+    private static Dictionary<string, byte[]> BuildAllowed()
+    {
+        var allowed = new Dictionary<string, byte[]>();
+        // Teclados RY5088 (drivers/ry5088-teclados.json): só a iluminação (0x07) e perguntar o modelo (0x8F, leitura).
+        foreach (var id in new[] { "3151:502F", "3151:5033", "374A:A213", "374A:A216", "374A:A219", "374A:A225", "374A:A228",
+                     "374A:A236", "374A:A242", "379A:1803", "38EE:0009", "046A:012D",
+                     "3151:5029", "3151:5030", "3151:5025", "3151:502E", "38EE:0001" })
+            allowed[DeviceScanner.HardwareId(id[..4], id[5..])] = [0x07, 0x8F];
+        // Mouses RY com chip CH585 (drivers/ry-mouses-*.json): só DPI (0x10) e Hz (0x08).
+        foreach (var id in new[] { "3151:5043", "3151:503A", "374A:A310", "374A:A328", "391D:1004", "391D:1008", "391D:102F",
+                     "391D:1015", "391D:1028", "25AA:4019", "38A9:0019" })
+            allowed[DeviceScanner.HardwareId(id[..4], id[5..])] = [0x10, 0x08];
+        return allowed;
+    }
+
+    private static bool IsBlocked(string hardwareId, byte command) =>
+        AllowedCommands.TryGetValue(hardwareId, out var allowed)
+            ? !allowed.Contains(command)
+            : BlockedCommands.TryGetValue(Convert.ToInt32(hardwareId[4..8], 16), out var blocked) && blocked.Contains(command);
 
     // Fabricantes que o app já controla pelo próprio código e que não aceitam driver JSON.
     // (Logitech: o HID++ tem atualização de firmware num número que muda a cada aparelho,
@@ -120,19 +158,23 @@ public sealed class Driver
 
         // Aparelhos
         Require(spec.Devices.Count is > 0 and <= 20, Lang.T("driver.devices"));
-        var vendors = new HashSet<int>();
         var ids = new HashSet<string>();
         var models = new Dictionary<string, string>();
+        var modelIdsById = new Dictionary<string, HashSet<int>>();
         foreach (var d in spec.Devices)
         {
             var vid = ParseNumber(d.Vid, 0xFFFF, "vid");
             var pid = ParseNumber(d.Pid, 0xFFFF, "pid");
             Require(!BuiltInVendors.Contains(vid), Lang.T("driver.builtInVendor", vid.ToString("X4")));
-            vendors.Add(vid);
             var id = DeviceScanner.HardwareId(vid.ToString("X4"), pid.ToString("X4"));
             ids.Add(id);
             if (d.Model?.Trim() is { Length: > 0 and <= 60 } model)
                 models[id] = model;
+            if (d.ModelIds is { Count: > 0 } modelIds)
+            {
+                Require(modelIds.Count <= 200 && modelIds.All(m => m is >= 0 and <= 0xFFFF), Lang.T("driver.modelIds"));
+                modelIdsById[id] = [.. modelIds];
+            }
         }
 
         // Interface
@@ -163,18 +205,18 @@ public sealed class Driver
             var key = control.Key;
             if (checksum == "ff-minus-sum")
             {
-                Require(at is { } p && p >= control.Bytes.Count && p < iface.ReportLength,
+                // Depois dos bytes do comando ou, se o comando continua depois dele, no lugar de um "00"
+                // (ex.: mouses RY: checksum no byte 7 e a tabela de DPI a partir do byte 8).
+                Require(at is { } p && p < iface.ReportLength
+                        && (p >= control.Bytes.Count || control.Bytes[p] is { Literal: 0 }),
                     Lang.T("driver.checksumAt", key));
             }
             Require(control.Bytes.Count <= iface.ReportLength, Lang.T("driver.tooLong", key));
 
             var command = control.Bytes[0].Literal
                 ?? throw new DriverException(Lang.T("driver.commandVariable", key));
-            foreach (var vid in vendors)
-            {
-                Require(!BlockedCommands.TryGetValue(vid, out var blocked) || !blocked.Contains(command),
-                    Lang.T("driver.commandBlocked", key, command.ToString("X2")));
-            }
+            foreach (var id in ids)
+                Require(!IsBlocked(id, command), Lang.T("driver.commandBlocked", key, command.ToString("X2")));
             return control with { ChecksumAt = checksum == "ff-minus-sum" ? at : null };
         }
 
@@ -191,6 +233,21 @@ public sealed class Driver
             Require(s.Min == null && s.Max == null && s.Options == null, Lang.T("driver.saveFields"));
             save = Check(new DriverControl("save", "", DriverControlKind.Command, ParseBytes("save", s.Bytes)), s.ChecksumAt ?? spec.ChecksumAt);
         }
+
+        // "identify": pergunta ao aparelho qual modelo ele é, para códigos USB divididos entre modelos que
+        // falam comandos diferentes. Só é usado com "modelIds" nos aparelhos. É uma leitura: não muda nada.
+        DriverControl? identify = null;
+        (int Low, int High) idAt = (0, 0);
+        if (spec.Identify is { } idSpec)
+        {
+            Require(idSpec.IdAt is [var low, var high] && low is > 0 and < 64 && high is > 0 and < 64,
+                Lang.T("driver.identify"));
+            idAt = (idSpec.IdAt![0], idSpec.IdAt[1]);
+            identify = Check(new DriverControl("identify", "", DriverControlKind.Command, ParseBytes("identify", idSpec.Bytes)),
+                idSpec.ChecksumAt ?? spec.ChecksumAt);
+            Require(identify.Bytes.All(t => t.Literal != null), Lang.T("driver.identify"));
+        }
+        Require(modelIdsById.Count == 0 || identify != null, Lang.T("driver.identify"));
 
         // Toda variável usada num comando precisa ter um valor.
         foreach (var c in save == null ? controls : controls.Append(save))
@@ -214,6 +271,9 @@ public sealed class Driver
             DelayMs = spec.DelayMs,
             Controls = controls,
             SaveCommand = save,
+            IdentifyCommand = identify,
+            IdAt = idAt,
+            ModelIds = modelIdsById,
             InitialValues = values,
         };
     }
@@ -311,8 +371,7 @@ public sealed class Driver
 
         foreach (var id in HardwareIds)
         {
-            var vid = Convert.ToInt32(id[4..8], 16);
-            if (BlockedCommands.TryGetValue(vid, out var blocked) && blocked.Contains(data[0]))
+            if (IsBlocked(id, data[0]))
                 throw new DriverException(Lang.T("driver.blocked", data[0].ToString("X2")));
         }
 
@@ -385,6 +444,14 @@ public sealed class DriverSpec
     public Dictionary<string, int> Defaults { get; set; } = [];
     public Dictionary<string, ControlSpec> Controls { get; set; } = [];
     public ControlSpec? Save { get; set; }
+    public IdentifySpec? Identify { get; set; }
+}
+
+public sealed class IdentifySpec
+{
+    public string? Bytes { get; set; }
+    public int? ChecksumAt { get; set; }
+    public List<int>? IdAt { get; set; }
 }
 
 public sealed class DeviceSpec
@@ -392,6 +459,7 @@ public sealed class DeviceSpec
     public string Vid { get; set; } = "";
     public string Pid { get; set; } = "";
     public string? Model { get; set; }
+    public List<int>? ModelIds { get; set; }
 }
 
 public sealed class InterfaceSpec

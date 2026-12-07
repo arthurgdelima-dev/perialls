@@ -166,7 +166,9 @@
   "driver.delay": "\"delayMs\" must be from 0 to {0}",
   "driver.controls": "\"controls\" must have 1 to {0} controls",
   "driver.defaultsName": "invalid name in \"defaults\": {0}",
-  "driver.checksumAt": "\"{0}\": \"checksumAt\" must come after the command bytes and fit in the packet",
+  "driver.checksumAt": "\"{0}\": \"checksumAt\" must come after the command bytes (or on a 00 inside them) and fit in the packet",
+  "driver.modelIds": "\"modelIds\": up to 200 numbers from 0 to 65535",
+  "driver.identify": "\"identify\" needs fixed bytes and \"idAt\" with the two positions of the ID in the answer; it is required when any device has \"modelIds\"",
   "driver.tooLong": "\"{0}\": the command is longer than \"reportLength\"",
   "driver.commandVariable": "\"{0}\": the first byte (the command) must be fixed, not a variable",
   "driver.commandBlocked": "\"{0}\": command {1} is forbidden for this vendor (firmware, reset or key map)",
@@ -315,6 +317,5 @@
   "creator.unknownColorByte": "Byte {0} of the color command changes but does not follow any color. The device may use another color scale.",
   "creator.colorNotFound": "Could not find red, green and blue in the command. Check that you picked the requested colors in the official software.",
   "creator.optionLabel": "In {0}, every option needs a name (up to 40 letters).",
-  "creator.checksumInside": "In {0}, the checksum sits in the middle of the command, and the driver format only accepts it at the end.",
   "creator.invalid": "The generated driver did not pass the rules: {0}"
 }
