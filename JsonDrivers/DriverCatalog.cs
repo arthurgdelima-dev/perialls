@@ -87,8 +87,42 @@ public static class DriverCatalog
         Index = index ?? new DriverIndex();
 
         _openRgbIds = await LoadOpenRgbListAsync();
+        Photos = await LoadPhotosAsync();
         LoadInstalled();
         return warning;
+    }
+
+    // Fotos oficiais por código USB (drivers/fotos.json). Sem internet, usa a última cópia.
+    public static Dictionary<string, PhotoEntry> Photos { get; private set; } = [];
+    private const int MaxPhotoListBytes = 2 * 1024 * 1024;
+
+    private static async Task<Dictionary<string, PhotoEntry>> LoadPhotosAsync()
+    {
+        var path = Path.Combine(CacheFolder, "fotos.json");
+        var fresh = await TryFetchAsync("fotos.json", MaxPhotoListBytes);
+        var parsed = fresh != null ? ParsePhotos(fresh) : null;
+        if (parsed != null)
+            Save(path, fresh!);
+        else
+            parsed = ReadFile(path, MaxPhotoListBytes) is { } cached ? ParsePhotos(cached) : null;
+        return parsed ?? [];
+    }
+
+    // Só entra código USB bem escrito e endereço https.
+    public static Dictionary<string, PhotoEntry>? ParsePhotos(byte[] data)
+    {
+        try
+        {
+            var list = JsonSerializer.Deserialize<PhotoList>(data, Json);
+            return list?.Devices
+                .Where(p => DeviceId.IsMatch(p.Key) && p.Value?.Url is { } url
+                    && Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps)
+                .ToDictionary(p => p.Key, p => p.Value);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     // Lê os drivers já baixados. Cada um é conferido de novo: o hash precisa ser o mesmo do download.
@@ -438,4 +472,16 @@ public sealed class IndexedFile
 public sealed class OpenRgbList
 {
     public List<string> Devices { get; set; } = [];
+}
+
+public sealed class PhotoList
+{
+    public string Source { get; set; } = "";
+    public Dictionary<string, PhotoEntry> Devices { get; set; } = [];
+}
+
+public sealed class PhotoEntry
+{
+    public string Name { get; set; } = "";
+    public string Url { get; set; } = "";
 }

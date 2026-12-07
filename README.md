@@ -251,12 +251,15 @@ As notas da Release aparecem no painel do botão.
 
 ## Fotos dos aparelhos
 
-As fotos são automáticas: ninguém precisa adicionar imagem. Quando um aparelho não tem foto salva, o app
-procura uma na internet em segundo plano (Bing e, se não der, DuckDuckGo) e guarda só no seu PC, em
-`%LocalAppData%\Perialls\imagens` (no Linux, `~/.local/share/Perialls/imagens`). Para isso, **o nome do
-aparelho (marca e modelo) é enviado ao buscador**. A busca só aceita imagens com fundo transparente e
-formato quadrado; se nada servir ou estiver sem internet, o cartão mostra o ícone do tipo e o app tenta
-de novo no próximo Atualizar.
+As fotos são **oficiais e do modelo certo**: a lista [`drivers/fotos.json`](drivers/fotos.json) liga o
+código USB de cada aparelho à foto do site da marca. O app baixa essa lista junto com o índice de
+drivers, baixa a foto uma vez e guarda só no seu PC, em `%LocalAppData%\Perialls\fotos` (no Linux,
+`~/.local/share/Perialls/fotos`). **Aparelho fora da lista fica com o ícone do tipo**: o app não procura
+foto pelo nome, então nunca mostra a foto de outro aparelho.
+
+A lista é montada lendo o código dos sites oficiais, sem executar nada (veja
+[`tools/fotos/LEIA.md`](tools/fotos/LEIA.md)). Hoje ela tem 365 aparelhos, lidos do ATK V HUB
+(ATK, VXE, MAD R...).
 
 O código USB (VID/PID) aparece no Gerenciador de Dispositivos: *Propriedades* → *Detalhes* →
 *IDs de hardware*. No Linux, no comando `lsusb` (ex.: `ID 046d:4093` vira `VID_046D&PID_4093`).
