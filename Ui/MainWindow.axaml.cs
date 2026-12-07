@@ -237,9 +237,12 @@ public partial class MainWindow : Window
 
         switch (device.DriverAction)
         {
-            case DriverAction.RequestSupport:
+            case DriverAction.RequestSupport when device.SupportSearched:
                 await OpenLinkAsync(DriverCatalog.SupportRequestUrl(device));
                 StatusText.Text = Lang.T("status.supportOpened");
+                break;
+            case DriverAction.RequestSupport:
+                await SearchSupportAsync(device);
                 break;
             case DriverAction.Download or DriverAction.Update when device.DriverEntry is { } entry:
                 StatusText.Text = Lang.T("status.downloadingDriver", entry.Name);
@@ -257,6 +260,49 @@ public partial class MainWindow : Window
                 StatusText.Text = device.DriverTip;
                 break;
         }
+    }
+
+    // ➕ "Procurar suporte": tenta resolver o aparelho na hora, sem depender do GitHub.
+    // 1) baixa o índice de drivers de novo e, se alguém já fez o driver, instala;
+    // 2) confere se ele fala o padrão HID LampArray (cor em qualquer marca);
+    // 3) a lista nova do OpenRGB também entra no passo 1.
+    // Se nada servir, o ícone passa a abrir o pedido no GitHub (só se você clicar de novo).
+    private async Task SearchSupportAsync(DeviceInfo device)
+    {
+        StatusText.Text = Lang.T("status.supportSearching", device.Name);
+        var warning = await DriverCatalog.UpdateAsync();
+
+        DriverCatalog.Describe(device);
+        if (device.DriverAction is DriverAction.Download && device.DriverEntry is { } entry)
+        {
+            StatusText.Text = Lang.T("status.downloadingDriver", entry.Name);
+            var (ok, message) = await DriverCatalog.InstallAsync(entry);
+            foreach (var d in _devices)
+                DriverCatalog.Describe(d);
+            ShowDevices();
+            StatusText.Text = ok ? Lang.T("status.supportDriver", entry.Name, device.Name) : message;
+            return;
+        }
+
+        if (device.Lamps == null && DeviceScanner.CanUseLampArray(device))
+        {
+            try { device.Lamps = await Task.Run(() => LampArray.Probe(device.HardwareIds)); }
+            catch { /* ocupado ou sem permissão: segue como "não achou" */ }
+        }
+        DriverCatalog.Describe(device);
+
+        if (device.Lamps != null)
+            StatusText.Text = Lang.T("status.supportLampArray", device.Name, device.Lamps.LampCount);
+        else if (device.OpenRgbSupported)
+            StatusText.Text = Lang.T("status.supportOpenRgb", device.Name);
+        else
+        {
+            device.SupportSearched = true;
+            device.DriverTip = Lang.T("tip.supportNotFound");
+            StatusText.Text = Lang.T("status.supportNotFound", device.Name)
+                + (warning != null ? "\n" + warning : "");
+        }
+        ShowDevices();
     }
 
     // Mostra um erro no rodapé e guarda para o "Copiar diagnóstico".
@@ -423,6 +469,10 @@ public partial class MainWindow : Window
             else if (device.Driver?.Controls.FirstOrDefault(c => c.Kind == DriverControlKind.Color) is { } colorControl)
             {
                 await SendDriverAsync(device, colorControl, new Dictionary<string, int> { ["r"] = r, ["g"] = g, ["b"] = b });
+            }
+            else if (device.Lamps is { } lamps)
+            {
+                await Task.Run(() => LampArray.SetColor(lamps, r, g, b));
             }
             else if (device.RgbLocation != null)
             {
