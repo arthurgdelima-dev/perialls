@@ -27,11 +27,14 @@ public sealed class DeviceInfo : INotifyPropertyChanged
 
     // Endereço do aparelho no OpenRGB. Se estiver vazio, o aparelho não tem RGB controlável.
     public string? RgbLocation { get; set; }
-    public bool HasRgb => RgbLocation != null || OpenRgbSupported || HasKeyboardLighting || DriverHasColor;
+    public bool HasRgb => RgbLocation != null || OpenRgbSupported || HasKeyboardLighting || DriverHasColor || Lamps != null;
+
+    // Fala o padrão HID LampArray (Iluminação Dinâmica): cor em qualquer marca, sem driver nem OpenRGB.
+    public LampArray.Target? Lamps { get; set; }
 
     // Está na lista de aparelhos do OpenRGB, mas ele ainda não foi ligado (só liga no primeiro clique de cor).
     public bool OpenRgbSupported { get; set; }
-    public bool NeedsOpenRgb => RgbLocation == null && OpenRgbSupported && !HasKeyboardLighting && !DriverHasColor;
+    public bool NeedsOpenRgb => RgbLocation == null && OpenRgbSupported && !HasKeyboardLighting && !DriverHasColor && Lamps == null;
 
     // Cor atual: a que o aparelho informa (teclado Akko, OpenRGB) ou, se ele não informa,
     // a última que você escolheu (settings.json). Fica destacada nas bolinhas de cor.
@@ -108,6 +111,9 @@ public sealed class DeviceInfo : INotifyPropertyChanged
     public string DriverTip { get; set; } = "";
     public DriverIndexEntry? DriverEntry { get; set; }
     public bool HasDriverAction => DriverAction != DriverAction.None;
+
+    // O ➕ já procurou suporte e não achou nada: o próximo clique abre o pedido no GitHub.
+    public bool SupportSearched { get; set; }
 
     // Driver JSON instalado para este aparelho e os valores atuais das variáveis dele.
     public Driver? Driver { get; set; }

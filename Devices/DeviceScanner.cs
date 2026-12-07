@@ -59,6 +59,9 @@ public static class DeviceScanner
         // 7) Mouses Compx (ATK, VXE, MAD R): DPI, Hz e bateria pelo protocolo do driver oficial.
         AddCompxInfo(devices);
 
+        // 8) Padrão HID LampArray: RGB em qualquer marca que siga o padrão da Iluminação Dinâmica.
+        AddLampArrayInfo(devices);
+
         // No Linux, sem a regra do udev o app não pode abrir os aparelhos HID (Logitech e Akko).
         var hidBlocked = OperatingSystem.IsLinux() && LinuxDevices.HidAccessDenied();
 
@@ -204,6 +207,28 @@ public static class DeviceScanner
         row.ReportRateHz = state.ReportRateHz;
         row.ReportRates = MonsGeekKeyboard.ReportRates;
     }
+
+    // Só para quem ainda não tem um caminho próprio de cor (Akko, Compx e Logitech têm os seus).
+    private static void AddLampArrayInfo(List<DeviceInfo> devices)
+    {
+        foreach (var row in devices)
+        {
+            if (!CanUseLampArray(row))
+                continue;
+            try
+            {
+                row.Lamps = LampArray.Probe(row.HardwareIds);
+            }
+            catch
+            {
+                // Aparelho ocupado ou sem permissão: o cartão aparece sem as cores.
+            }
+        }
+    }
+
+    public static bool CanUseLampArray(DeviceInfo row) =>
+        row.HardwareIds.Count > 0 && row.KeyboardLighting == null && row.Compx == null && row.LogitechProductId == 0
+        && !row.HardwareIds.Any(DriverCatalog.BuiltInDevices.Contains);
 
     private static void AddCompxInfo(List<DeviceInfo> devices)
     {

@@ -147,7 +147,7 @@ A small icon shows up in the corner of each card:
 | ⬇ | There is a driver for the device. Click to download it: the features show up right away. |
 | ⟳ | There is a new version of the driver. |
 | ✓ | Driver installed. |
-| ➕ | No support yet. Click to open a request on GitHub, already filled in with the device's details. |
+| ➕ | No support yet. Click and the app looks right away: it downloads new drivers, checks whether the device follows the HID LampArray lighting standard (Windows Dynamic Lighting, which gives color on any brand) and whether OpenRGB supports it. If nothing works, a second click opens a GitHub request, already filled in with the device's details. |
 
 Drivers are just JSON files that describe the commands. The app never downloads programs, checks each
 driver's hash against the index and blocks dangerous commands (firmware, reset). They are kept in

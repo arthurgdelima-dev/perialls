@@ -131,6 +131,8 @@ public static class Diagnostics
             paths.Add($"driver JSON \"{driver.Name}\"{(d.DriverEntry is { } e ? $" v{e.Version}" : "")}");
         else if (d.DriverEntry is { } entry)
             paths.Add($"driver JSON \"{entry.Name}\" v{entry.Version} disponível, não instalado");
+        if (d.Lamps is { } lamps)
+            paths.Add($"padrão HID LampArray ({lamps.LampCount} luzes)");
         if (d.RgbLocation != null)
             paths.Add($"OpenRGB ({d.RgbLocation})");
         else if (d.OpenRgbSupported)
