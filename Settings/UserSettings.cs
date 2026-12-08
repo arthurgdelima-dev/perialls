@@ -26,6 +26,10 @@ public sealed class UserSettings
     // Idioma da tela ("pt-BR" ou "en"). Vazio = ainda não escolhido (usa o do sistema).
     public string? Language { get; set; }
 
+    // Chave do serper.dev (opcional). Com ela, aparelhos fora da lista de fotos oficiais ganham uma foto
+    // buscada no Google Imagens. Também vale a variável PERIALLS_SERPER_KEY.
+    public string? SerperKey { get; set; }
+
     public Dictionary<string, DeviceSettings> Devices { get; set; } = [];
 
     // Equalizador de som (um só para o sistema). Vazio = nunca mexeu.

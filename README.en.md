@@ -262,6 +262,13 @@ The list is built by reading the official sites' code, without running anything 
 [`tools/fotos/LEIA.md`](tools/fotos/LEIA.md)). Today it has 365 devices, read from ATK V HUB
 (ATK, VXE, MAD R...).
 
+**Fallback (optional): serper.dev.** With a free [serper.dev](https://serper.dev) key in
+`settings.json` (`"serperKey": "your-key"`), devices not on the list get a photo searched on Google
+Images: the device name (brand and model) is sent to serper, and only images with a transparent
+background, at least 300 px and a product shape are accepted. It can pick the wrong model, so the
+official list always comes first. A search with no result is only retried after 7 days. Without a key,
+the card keeps the icon.
+
 The USB code (VID/PID) shows up in Device Manager: *Properties* → *Details* → *Hardware Ids*.
 On Linux, in the `lsusb` command (e.g. `ID 046d:4093` becomes `VID_046D&PID_4093`).
 
