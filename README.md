@@ -261,6 +261,12 @@ A lista é montada lendo o código dos sites oficiais, sem executar nada (veja
 [`tools/fotos/LEIA.md`](tools/fotos/LEIA.md)). Hoje ela tem 365 aparelhos, lidos do ATK V HUB
 (ATK, VXE, MAD R...).
 
+**Segundo caso (opcional): serper.dev.** Com uma chave grátis do [serper.dev](https://serper.dev) no
+`settings.json` (`"serperKey": "sua-chave"`), aparelhos fora da lista ganham uma foto buscada no
+Google Imagens: o nome do aparelho (marca e modelo) é enviado ao serper, e só entra imagem com fundo
+transparente, de pelo menos 300 px e formato de produto. Pode errar o modelo, por isso a lista oficial
+vem sempre antes. Uma busca sem resultado só é repetida depois de 7 dias. Sem chave, fica o ícone.
+
 O código USB (VID/PID) aparece no Gerenciador de Dispositivos: *Propriedades* → *Detalhes* →
 *IDs de hardware*. No Linux, no comando `lsusb` (ex.: `ID 046d:4093` vira `VID_046D&PID_4093`).
 

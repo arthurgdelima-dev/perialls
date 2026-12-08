@@ -61,3 +61,53 @@ public class PhotoTests
         Assert.Null(DeviceImages.Prepare(Encoding.UTF8.GetBytes("<html>erro</html>")));
     }
 }
+
+// Segundo caso: busca no serper.dev. Nada aqui chama a internet.
+public class SerperTests
+{
+    [Fact]
+    public void ReadsImageAddressesAndSkipsJpg()
+    {
+        var json = """
+        {"images":[
+          {"imageUrl":"https://loja.com/fun60.png"},
+          {"imageUrl":"https://loja.com/fun60.jpg"},
+          {"imageUrl":"http://loja.com/sem-https.png"},
+          {"imageUrl":"https://cdn.com/x.webp?w=800"},
+          {"title":"sem endereço"}
+        ]}
+        """;
+        Assert.Equal(["https://loja.com/fun60.png", "https://cdn.com/x.webp?w=800"], DeviceImages.ParseSerper(json));
+        Assert.Empty(DeviceImages.ParseSerper("{}"));
+    }
+
+    [Fact]
+    public void SearchPhotosNeedTransparentBackground()
+    {
+        // Foto de loja: fundo branco opaco. Serve como foto oficial, mas não vinda da busca.
+        using var opaque = new SKBitmap(400, 400);
+        opaque.Erase(SKColors.White);
+        var data = SKImage.FromBitmap(opaque).Encode(SKEncodedImageFormat.Png, 100).ToArray();
+        Assert.NotNull(DeviceImages.Prepare(data));
+        Assert.Null(DeviceImages.Prepare(data, fromSearch: true));
+
+        // Produto no meio, borda transparente: passa.
+        using var product = new SKBitmap(new SKImageInfo(600, 400, SKColorType.Rgba8888, SKAlphaType.Premul));
+        product.Erase(SKColors.Transparent);
+        using (var canvas = new SKCanvas(product))
+            canvas.DrawRect(150, 100, 300, 200, new SKPaint { Color = SKColors.Black });
+        Assert.NotNull(DeviceImages.Prepare(SKImage.FromBitmap(product).Encode(SKEncodedImageFormat.Png, 100).ToArray(), fromSearch: true));
+    }
+
+    [Fact]
+    public void GenericNamesAreNotSearched()
+    {
+        var receiver = new DeviceInfo { OriginalName = "Logitech USB Receiver" };
+        receiver.HardwareIds.Add("VID_046D&PID_C547");
+        Assert.Null(DeviceImages.SearchTerm(receiver));
+
+        var mouse = new DeviceInfo { OriginalName = "PRO X SUPERLIGHT" };
+        mouse.HardwareIds.Add("VID_046D&PID_C094");
+        Assert.Equal("PRO X SUPERLIGHT png", DeviceImages.SearchTerm(mouse));
+    }
+}
