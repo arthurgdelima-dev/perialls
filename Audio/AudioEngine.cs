@@ -83,6 +83,11 @@ public sealed class EqualizerApo : IAudioEngine
             await File.WriteAllBytesAsync(file, bytes);
         }
         // Pede administrador (o próprio instalador exige). Depois ele abre a escolha dos aparelhos.
+        // Não dá para instalar em silêncio já escolhendo o aparelho: com /S o instalador ainda abre o
+        // DeviceSelector (que não tem opção de linha de comando para instalar) e deixa marcada a busca de
+        // atualizações, que cria uma tarefa ao entrar no Windows. Por isso o instalador abre normal e a
+        // dica na tela pede para desmarcar essa opção. (Lido no código-fonte 1.4.2: Setup/Setup.nsi e
+        // DeviceSelector/main.cpp.)
         Process.Start(new ProcessStartInfo(file) { UseShellExecute = true });
         return Lang.T("audio.setupHint");
     }

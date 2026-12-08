@@ -311,7 +311,7 @@
   "audio.setupNote": "Uses Equalizer APO (free). Asks for administrator once and needs a restart.",
   "audio.unavailable": "The equalizer needs PipeWire, which wasn't found on this system.",
   "audio.downloading": "Downloading Equalizer APO…",
-  "audio.setupHint": "In the Equalizer APO installer, tick your audio output (headset or speakers) and restart the computer. Then open Perialls and pick a mode.",
+  "audio.setupHint": "In the Equalizer APO installer: untick \"Check for updates automatically\" (otherwise it starts with Windows), tick your audio output (headset or speakers) in the next window and restart the computer. Then open Perialls and pick a mode.",
   "audio.badDownload": "the downloaded file isn't the official installer (the checksum doesn't match).",
   "audio.notInstalled": "Equalizer APO isn't installed.",
   "audio.noPermission": "no permission to save in {0}. Reinstall Equalizer APO or allow writing to that folder.",

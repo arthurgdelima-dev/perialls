@@ -311,7 +311,7 @@
   "audio.setupNote": "Usa o Equalizer APO (gratuito). Pede administrador uma vez e precisa reiniciar o computador.",
   "audio.unavailable": "O equalizador precisa do PipeWire, que não foi encontrado neste sistema.",
   "audio.downloading": "Baixando o Equalizer APO…",
-  "audio.setupHint": "No instalador do Equalizer APO, marque a sua saída de áudio (fone ou caixas) e reinicie o computador. Depois, abra o Perialls e escolha um modo.",
+  "audio.setupHint": "No instalador do Equalizer APO: desmarque \"Verificar atualizações automaticamente\" (senão ele abre junto com o Windows), marque a sua saída de áudio (fone ou caixas) na janela seguinte e reinicie o computador. Depois, abra o Perialls e escolha um modo.",
   "audio.badDownload": "o arquivo baixado não é o instalador oficial (o código de conferência não bate).",
   "audio.notInstalled": "o Equalizer APO não está instalado.",
   "audio.noPermission": "sem permissão para salvar em {0}. Reinstale o Equalizer APO ou dê permissão de escrita nessa pasta.",
