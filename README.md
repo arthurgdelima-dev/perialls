@@ -166,7 +166,7 @@ No canto de cada cartão aparece um ícone pequeno:
 
 | Ícone | Quer dizer |
 |---|---|
-| ⬇ | Existe um driver para o aparelho. Clique para baixar: as funções aparecem na hora. |
+| ⬇ | Existe um driver para o aparelho. Clique para baixar: as funções aparecem na hora. Se ninguém testou o driver no aparelho ainda, o cartão avisa antes de baixar. |
 | ⟳ | Há uma versão nova do driver. |
 | ✓ | Driver instalado. |
 | ➕ | Ainda não há suporte. Clique para o app procurar na hora: baixa os drivers novos, confere se o aparelho segue o padrão de iluminação HID LampArray (a Iluminação Dinâmica do Windows, que dá cor em qualquer marca) e se o OpenRGB suporta. Se nada servir, um segundo clique abre o pedido no GitHub, já preenchido com os dados do aparelho. |

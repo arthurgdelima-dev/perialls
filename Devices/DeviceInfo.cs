@@ -114,6 +114,9 @@ public sealed class DeviceInfo : INotifyPropertyChanged
     public DriverAction DriverAction { get; set; }
     public string DriverTip { get; set; } = "";
     public DriverIndexEntry? DriverEntry { get; set; }
+    // O cartão está mostrando o aviso de driver não testado, esperando "Baixar" ou "Cancelar".
+    public bool IsConfirmingDriver { get; set; }
+
     public bool HasDriverAction => DriverAction != DriverAction.None;
 
     // O ➕ já procurou suporte e não achou nada: o próximo clique abre o pedido no GitHub.

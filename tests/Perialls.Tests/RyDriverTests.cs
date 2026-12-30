@@ -134,6 +134,8 @@ public class RyMouseAndModelTests
             Assert.True(DriverCatalog.HashMatches(File.ReadAllBytes(Path.Combine(Folder(), e.File)), e.Sha256), e.File);
             Assert.Equal(e.Devices.Order(), Load(e.File).HardwareIds.Order());
         });
+        // "(experimental)" no nome e o aviso no cartão andam juntos.
+        Assert.All(index.Drivers, e => Assert.Equal(e.Name.Contains("(experimental)"), e.Experimental));
         // Nenhum código em dois drivers.
         Assert.Equal(index.Drivers.Sum(e => e.Devices.Count), index.Drivers.SelectMany(e => e.Devices).Distinct().Count());
     }

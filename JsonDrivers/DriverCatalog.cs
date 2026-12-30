@@ -260,13 +260,17 @@ public static class DriverCatalog
             : entry?.File ?? Loaded.FirstOrDefault(kv => kv.Value.HardwareIds.Overlaps(device.HardwareIds)).Key;
         var driver = local ?? (installedFile != null ? Loaded.GetValueOrDefault(installedFile) : null);
 
+        var wrongModel = false;
         // Código USB dividido entre modelos: o driver só vale se o aparelho disser que é um dos modelos dele.
         if (driver != null && driver.NeedsModelId(device.HardwareIds))
         {
             if (!ModelIdCache.TryGetValue(device.Key, out var modelId) && (modelId = DriverRunner.Identify(driver, device)) != null)
                 ModelIdCache[device.Key] = modelId;
             if (!driver.Accepts(device.HardwareIds, modelId))
+            {
                 driver = null;
+                wrongModel = modelId != null; // já baixado e não serve: não oferece de novo
+            }
         }
 
         if (driver != null)
@@ -302,7 +306,7 @@ public static class DriverCatalog
             device.DriverAction = DriverAction.Update;
             device.DriverTip = Lang.T("tip.update", entry.Name, record?.Version, entry.Version);
         }
-        else if (entry != null)
+        else if (entry != null && !wrongModel)
         {
             device.DriverAction = DriverAction.Download;
             device.DriverTip = Lang.T("tip.download", entry.Name, entry.Version);
@@ -460,6 +464,9 @@ public sealed class DriverIndexEntry
     public string Version { get; set; } = "";
     public string Sha256 { get; set; } = "";
     public List<string> Devices { get; set; } = [];
+
+    // Ninguém testou no aparelho ainda: o cartão avisa antes de baixar.
+    public bool Experimental { get; set; }
 }
 
 // O que foi baixado: a versão e o hash conferidos na hora do download.

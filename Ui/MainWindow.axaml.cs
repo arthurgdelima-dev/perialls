@@ -247,22 +247,48 @@ public partial class MainWindow : Window
             case DriverAction.RequestSupport:
                 await SearchSupportAsync(device);
                 break;
+            case DriverAction.Download or DriverAction.Update when device.DriverEntry is { Experimental: true }:
+                // Ninguém testou neste aparelho: o cartão avisa antes, com "Baixar" e "Cancelar".
+                device.IsConfirmingDriver = !device.IsConfirmingDriver;
+                ShowDevices();
+                break;
             case DriverAction.Download or DriverAction.Update when device.DriverEntry is { } entry:
-                StatusText.Text = Lang.T("status.downloadingDriver", entry.Name);
-                var (ok, message) = await DriverCatalog.InstallAsync(entry);
-                StatusText.Text = message;
-                if (ok)
-                {
-                    // Ativa na hora: os cartões dos aparelhos desse driver ganham os controles.
-                    foreach (var d in _devices)
-                        DriverCatalog.Describe(d);
-                    ShowDevices();
-                }
+                await InstallDriverAsync(entry);
                 break;
             case DriverAction.Installed:
                 StatusText.Text = device.DriverTip;
                 break;
         }
+    }
+
+    private async void DriverConfirm_Click(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is not DeviceInfo { DriverEntry: { } entry } device)
+            return;
+        device.IsConfirmingDriver = false;
+        ShowDevices();
+        await InstallDriverAsync(entry);
+    }
+
+    private void DriverCancel_Click(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is not DeviceInfo device)
+            return;
+        device.IsConfirmingDriver = false;
+        ShowDevices();
+    }
+
+    private async Task InstallDriverAsync(DriverIndexEntry entry)
+    {
+        StatusText.Text = Lang.T("status.downloadingDriver", entry.Name);
+        var (ok, message) = await DriverCatalog.InstallAsync(entry);
+        StatusText.Text = message;
+        if (!ok)
+            return;
+        // Ativa na hora: os cartões dos aparelhos desse driver ganham os controles.
+        foreach (var d in _devices)
+            DriverCatalog.Describe(d);
+        ShowDevices();
     }
 
     // ➕ "Procurar suporte": tenta resolver o aparelho na hora, sem depender do GitHub.
@@ -278,6 +304,13 @@ public partial class MainWindow : Window
         DriverCatalog.Describe(device);
         if (device.DriverAction is DriverAction.Download && device.DriverEntry is { } entry)
         {
+            if (entry.Experimental)
+            {
+                device.IsConfirmingDriver = true;
+                ShowDevices();
+                StatusText.Text = Lang.T("status.supportExperimental", device.Name);
+                return;
+            }
             StatusText.Text = Lang.T("status.downloadingDriver", entry.Name);
             var (ok, message) = await DriverCatalog.InstallAsync(entry);
             foreach (var d in _devices)
