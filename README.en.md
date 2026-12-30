@@ -98,7 +98,8 @@ doesn't process audio: it only writes the settings of a free engine.
 
 - **Windows:** uses [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). If it isn't
   installed, *Turn on equalizer* downloads the official installer (the hash is checked) and opens it. It
-  asks for administrator once: tick your audio output in its window and restart. Perialls only writes
+  asks for administrator once: untick *Check for updates automatically* (otherwise it adds a task
+  that starts with Windows), tick your audio output and restart. Perialls only writes
   `perialls.txt` in the Equalizer APO folder and adds `Include: perialls.txt` to `config.txt`, keeping
   whatever you already had.
 - **Linux:** uses PipeWire. The first time, the file
