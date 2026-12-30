@@ -347,7 +347,7 @@ public static class DriverCatalog
             fields.Select(f => $"{f.Key}={Uri.EscapeDataString(f.Value)}"));
     }
 
-    private static DriverIndex? ParseIndex(byte[] data, out string error)
+    internal static DriverIndex? ParseIndex(byte[] data, out string error)
     {
         DriverIndex? index;
         try
@@ -365,6 +365,9 @@ public static class DriverCatalog
             error = Lang.T("index.unknownFormat");
             return null;
         }
+        // Daqui para a frente é uma lista só (veja NewerDrivers).
+        index.Drivers = [.. index.Drivers, .. index.NewerDrivers];
+        index.NewerDrivers = [];
         foreach (var e in index.Drivers)
         {
             if (!SafeFileName.IsMatch(e.File) || !Sha256.IsMatch(e.Sha256) || e.Version.Length is 0 or > 20
@@ -442,6 +445,10 @@ public sealed class DriverIndex
 {
     public int Format { get; set; }
     public List<DriverIndexEntry> Drivers { get; set; } = [];
+
+    // Drivers que usam recursos que a v1.4.0 não conhece ("identify"/"modelIds", checksum no meio do comando).
+    // Ela ignora o que não conhece e ofereceria o driver sem conferir o modelo; numa lista separada, ela nem o vê.
+    public List<DriverIndexEntry> NewerDrivers { get; set; } = [];
     public IndexedFile? OpenRgb { get; set; }
 }
 

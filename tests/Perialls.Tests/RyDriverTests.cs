@@ -94,13 +94,47 @@ public class RyMouseAndModelTests
     [Fact]
     public void SharedUsbCodesNeedTheModelId()
     {
-        var driver = Load("ry5088-teclados.json");
+        var driver = Load("ry5088-teclados-modelo.json");
         string[] fun60UltraCode = ["VID_3151&PID_5029"];
         Assert.True(driver.NeedsModelId(fun60UltraCode));
         Assert.False(driver.Accepts(fun60UltraCode, null));       // não respondeu: não usa
         Assert.False(driver.Accepts(fun60UltraCode, 99999));      // outro modelo: não usa
         var accepted = driver.ModelIds["VID_3151&PID_5029"].First();
         Assert.True(driver.Accepts(fun60UltraCode, accepted));
-        Assert.True(driver.Accepts(["VID_3151&PID_502F"], null)); // código de um modelo só: vale sem perguntar
+        // Código de um modelo só: vale sem perguntar.
+        Assert.True(Load("ry5088-teclados.json").Accepts(["VID_3151&PID_502F"], null));
+    }
+
+    private static string Folder()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "drivers", "index.json")))
+            dir = dir.Parent;
+        return Path.Combine(dir!.FullName, "drivers");
+    }
+
+    // A v1.4.0 só lê "drivers" e ignora "modelIds": um driver que precisa conferir o modelo não pode estar lá.
+    [Fact]
+    public void OldVersionsAreNotOfferedDriversThatNeedTheModel()
+    {
+        var index = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllBytes(Path.Combine(Folder(), "index.json")))!;
+        var files = index["drivers"]!.AsArray().Select(d => d!["file"]!.GetValue<string>()).ToList();
+        Assert.NotEmpty(files);
+        Assert.All(files, f => Assert.Empty(Load(f).ModelIds));
+    }
+
+    [Fact]
+    public void IndexListsEveryDriverWithTheRightHashAndDevices()
+    {
+        var index = DriverCatalog.ParseIndex(File.ReadAllBytes(Path.Combine(Folder(), "index.json")), out var error);
+        Assert.True(index != null, error);
+        Assert.Equal(5, index!.Drivers.Count);
+        Assert.All(index.Drivers, e =>
+        {
+            Assert.True(DriverCatalog.HashMatches(File.ReadAllBytes(Path.Combine(Folder(), e.File)), e.Sha256), e.File);
+            Assert.Equal(e.Devices.Order(), Load(e.File).HardwareIds.Order());
+        });
+        // Nenhum código em dois drivers.
+        Assert.Equal(index.Drivers.Sum(e => e.Devices.Count), index.Drivers.SelectMany(e => e.Devices).Distinct().Count());
     }
 }
