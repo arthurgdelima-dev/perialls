@@ -65,6 +65,29 @@ public class PhotoTests
 // Segundo caso: busca no serper.dev. Nada aqui chama a internet.
 public class SerperTests
 {
+    private sealed class Reply(System.Net.HttpStatusCode code) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel) =>
+            Task.FromResult(new HttpResponseMessage(code) { Content = new StringContent("{}") });
+    }
+
+    // Chave errada ou cota no fim não pode virar "busca sem foto" (que só se repete em 7 dias).
+    [Theory]
+    [InlineData(System.Net.HttpStatusCode.Forbidden)]
+    [InlineData(System.Net.HttpStatusCode.TooManyRequests)]
+    public async Task ARefusedSearchIsAnErrorNotAnEmptyResult(System.Net.HttpStatusCode code)
+    {
+        using var http = new HttpClient(new Reply(code));
+        await Assert.ThrowsAsync<HttpRequestException>(() => DeviceImages.SerperAsync(http, "chave", "mouse", default));
+    }
+
+    [Fact]
+    public async Task AnAnswerWithoutImagesIsEmpty()
+    {
+        using var http = new HttpClient(new Reply(System.Net.HttpStatusCode.OK));
+        Assert.Empty(await DeviceImages.SerperAsync(http, "chave", "mouse", default));
+    }
+
     [Fact]
     public void ReadsImageAddressesAndSkipsJpg()
     {

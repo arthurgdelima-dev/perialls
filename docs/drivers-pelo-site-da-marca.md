@@ -66,6 +66,11 @@ agora pode ter `"identify"` (o comando que pergunta o modelo e onde ler o ID na 
 `"modelIds"` em cada aparelho. O app pergunta uma vez (o `0x8F` é uma leitura) e só usa o driver se
 o ID estiver na lista. Assim o teclado RY5088 passou de 12 para 17 códigos USB (+91 modelos).
 
+Esses 5 códigos ficam num arquivo separado,
+[`drivers/ry5088-teclados-modelo.json`](../drivers/ry5088-teclados-modelo.json), e em `"newerDrivers"` no
+índice. A v1.4.0 ignora `"modelIds"` e ofereceria o driver a qualquer modelo; ela só lê `"drivers"`,
+então não o vê.
+
 ## Travas
 
 Os aparelhos destes drivers estão em `AllowedCommands` (`JsonDrivers/DriverFile.cs`): só os comandos

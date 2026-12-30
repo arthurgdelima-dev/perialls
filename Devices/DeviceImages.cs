@@ -101,7 +101,7 @@ public static class DeviceImages
         if (failed.TryGetValue(device.Key, out var when) && DateTime.UtcNow - when < RetryAfter)
             return null;
 
-        foreach (var url in (await SerperAsync(key, term, cancel)).Take(CandidatesPerSearch))
+        foreach (var url in (await SerperAsync(Http, key, term, cancel)).Take(CandidatesPerSearch))
         {
             if (await GetAsync(url, true, cancel) is { } png)
                 return await SaveAsync(SearchCachePath(device), png, cancel);
@@ -127,16 +127,16 @@ public static class DeviceImages
             .ToList();
     }
 
-    private static async Task<List<string>> SerperAsync(string key, string term, CancellationToken cancel)
+    // Chave errada ou cota no fim é erro (exceção), não "busca sem foto": senão o app só tentaria de novo em 7 dias.
+    internal static async Task<List<string>> SerperAsync(HttpClient http, string key, string term, CancellationToken cancel)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, SerperUrl)
         {
             Content = new StringContent(JsonSerializer.Serialize(new { q = term, num = 20 }), Encoding.UTF8, "application/json"),
         };
         request.Headers.Add("X-API-KEY", key);
-        using var response = await Http.SendAsync(request, cancel);
-        if (!response.IsSuccessStatusCode)
-            return []; // chave errada, cota acabou...
+        using var response = await http.SendAsync(request, cancel);
+        response.EnsureSuccessStatusCode();
         return ParseSerper(await response.Content.ReadAsStringAsync(cancel));
     }
 

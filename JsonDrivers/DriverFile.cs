@@ -85,7 +85,7 @@ public sealed class Driver
     private static Dictionary<string, byte[]> BuildAllowed()
     {
         var allowed = new Dictionary<string, byte[]>();
-        // Teclados RY5088 (drivers/ry5088-teclados.json): só a iluminação (0x07) e perguntar o modelo (0x8F, leitura).
+        // Teclados RY5088 (drivers/ry5088-teclados*.json): só a iluminação (0x07) e perguntar o modelo (0x8F, leitura).
         foreach (var id in new[] { "3151:502F", "3151:5033", "374A:A213", "374A:A216", "374A:A219", "374A:A225", "374A:A228",
                      "374A:A236", "374A:A242", "379A:1803", "38EE:0009", "046A:012D",
                      "3151:5029", "3151:5030", "3151:5025", "3151:502E", "38EE:0001" })

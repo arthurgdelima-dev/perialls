@@ -30,6 +30,10 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
+      # Se algum teste falhar, nada é publicado.
+      - name: Rodar os testes
+        run: dotnet test tests/Perialls.Tests
+
       - name: Baixar o OpenRGB e conferir o hash
         run: |
           mkdir downloads

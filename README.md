@@ -98,7 +98,8 @@ O Perialls não processa som: ele só escreve a configuração de um motor gratu
 
 - **Windows:** usa o [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). Se ele não estiver
   instalado, o botão *Ativar equalizador* baixa o instalador oficial (o hash é conferido) e abre. Ele pede
-  administrador uma vez: marque a sua saída de áudio na janela dele e reinicie o computador. O Perialls
+  administrador uma vez: desmarque *Verificar atualizações automaticamente* (senão ele cria uma
+  tarefa que abre junto com o Windows), marque a sua saída de áudio e reinicie o computador. O Perialls
   escreve só o `perialls.txt` na pasta do Equalizer APO e põe `Include: perialls.txt` no `config.txt`,
   sem apagar o que você já tinha.
 - **Linux:** usa o PipeWire. Na primeira vez, o arquivo
@@ -165,7 +166,7 @@ No canto de cada cartão aparece um ícone pequeno:
 
 | Ícone | Quer dizer |
 |---|---|
-| ⬇ | Existe um driver para o aparelho. Clique para baixar: as funções aparecem na hora. |
+| ⬇ | Existe um driver para o aparelho. Clique para baixar: as funções aparecem na hora. Se ninguém testou o driver no aparelho ainda, o cartão avisa antes de baixar. |
 | ⟳ | Há uma versão nova do driver. |
 | ✓ | Driver instalado. |
 | ➕ | Ainda não há suporte. Clique para o app procurar na hora: baixa os drivers novos, confere se o aparelho segue o padrão de iluminação HID LampArray (a Iluminação Dinâmica do Windows, que dá cor em qualquer marca) e se o OpenRGB suporta. Se nada servir, um segundo clique abre o pedido no GitHub, já preenchido com os dados do aparelho. |

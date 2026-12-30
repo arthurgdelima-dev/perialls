@@ -98,7 +98,8 @@ doesn't process audio: it only writes the settings of a free engine.
 
 - **Windows:** uses [Equalizer APO](https://sourceforge.net/projects/equalizerapo/). If it isn't
   installed, *Turn on equalizer* downloads the official installer (the hash is checked) and opens it. It
-  asks for administrator once: tick your audio output in its window and restart. Perialls only writes
+  asks for administrator once: untick *Check for updates automatically* (otherwise it adds a task
+  that starts with Windows), tick your audio output and restart. Perialls only writes
   `perialls.txt` in the Equalizer APO folder and adds `Include: perialls.txt` to `config.txt`, keeping
   whatever you already had.
 - **Linux:** uses PipeWire. The first time, the file
@@ -165,7 +166,7 @@ A small icon shows up in the corner of each card:
 
 | Icon | Meaning |
 |---|---|
-| ⬇ | There is a driver for the device. Click to download it: the features show up right away. |
+| ⬇ | There is a driver for the device. Click to download it: the features show up right away. If nobody has tested the driver on the device yet, the card warns you before downloading. |
 | ⟳ | There is a new version of the driver. |
 | ✓ | Driver installed. |
 | ➕ | No support yet. Click and the app looks right away: it downloads new drivers, checks whether the device follows the HID LampArray lighting standard (Windows Dynamic Lighting, which gives color on any brand) and whether OpenRGB supports it. If nothing works, a second click opens a GitHub request, already filled in with the device's details. |

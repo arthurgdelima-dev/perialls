@@ -138,6 +138,9 @@ o VID do seu aparelho.
    }
    ```
    `devices` usa o formato `VID_xxxx&PID_yyyy`, com letras maiúsculas, e precisa bater com o arquivo.
+   Se ninguém testou no aparelho ainda, ponha também `"experimental": true`: o cartão avisa antes de baixar.
+   Se o driver usa `identify`/`modelIds` ou um checksum no meio do comando, ponha a linha em
+   `newerDrivers` em vez de `drivers`: a v1.4.0 não conhece esses recursos e só lê `drivers`.
 4. Se for um fabricante novo e você achou comandos perigosos, liste no PR (ou acrescente em
    `BlockedCommands`, no arquivo [`JsonDrivers/DriverFile.cs`](../JsonDrivers/DriverFile.cs)).
 5. No PR, conte em qual modelo e sistema você testou e de onde vieram os comandos.

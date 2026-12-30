@@ -388,6 +388,15 @@
 
                                             <!-- Extras: cores (OpenRGB ou teclado Akko), DPI (Logitech ou Compx) e Hz -->
                                             <StackPanel Grid.Row="4" Margin="0,10,0,0">
+                                                <!-- Driver que ninguém testou: avisa antes de baixar -->
+                                                <StackPanel IsVisible="{Binding IsConfirmingDriver}" Margin="0,0,0,8" Spacing="6">
+                                                    <TextBlock Text="{local:T driver.experimentalWarning}" TextWrapping="Wrap"
+                                                               FontSize="11" Foreground="#E0B860" TextAlignment="Left"/>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                        <Button Classes="ghost pill" Content="{local:T driver.experimentalDownload}" Click="DriverConfirm_Click"/>
+                                                        <Button Classes="ghost pill" Content="{local:T driver.experimentalCancel}" Click="DriverCancel_Click"/>
+                                                    </StackPanel>
+                                                </StackPanel>
                                                 <!-- Placa-mãe sem controladora RGB USB: explica o caminho do SMBus -->
                                                 <TextBlock IsVisible="{Binding HasBoardNotice}" Text="{Binding BoardNotice}"
                                                            TextWrapping="Wrap" FontSize="11" Foreground="#E0B860"
